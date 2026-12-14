@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" fill="none">
+  <defs>
+    <linearGradient id="courtSky" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#141129"/>
+      <stop offset="38%" stop-color="#3b1f3d"/>
+      <stop offset="68%" stop-color="#7c3534"/>
+      <stop offset="100%" stop-color="#140d14"/>
+    </linearGradient>
+    <radialGradient id="sunsetCore" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ffd580" stop-opacity="0.85"/>
+      <stop offset="38%" stop-color="#f59e0b" stop-opacity="0.38"/>
+      <stop offset="75%" stop-color="#e86080" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#141129" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="courtFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b1922"/>
+      <stop offset="100%" stop-color="#0d0a12"/>
+    </linearGradient>
+    <linearGradient id="milkPink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd6e5"/>
+      <stop offset="55%" stop-color="#f592b6"/>
+      <stop offset="100%" stop-color="#c95981"/>
+    </linearGradient>
+    <linearGradient id="ballGrad" x1="0.2" y1="0.2" x2="0.9" y2="0.9">
+      <stop offset="0%" stop-color="#ffaa4c"/>
+      <stop offset="55%" stop-color="#d9621e"/>
+      <stop offset="100%" stop-color="#6e270b"/>
+    </linearGradient>
+    <filter id="flare" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="blurBig" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+
+  <!-- Vibrant twilight sunset court sky -->
+  <rect width="600" height="800" fill="url(#courtSky)"/>
+  <rect width="600" height="800" fill="url(#sunsetCore)"/>
+
+  <!-- Stadium floodlight flares -->
+  <g>
+    <circle cx="92" cy="112" r="24" fill="#fff4d1" opacity="0.88" filter="url(#flare)"/>
+    <circle cx="512" cy="128" r="20" fill="#fff4d1" opacity="0.82" filter="url(#flare)"/>
+    <line x1="92" y1="112" x2="72" y2="495" stroke="#1b1424" stroke-width="8"/>
+    <line x1="512" y1="128" x2="532" y2="495" stroke="#1b1424" stroke-width="8"/>
+  </g>
+
+  <!-- Glowing sunset orb behind basketball hoop -->
+  <circle cx="300" cy="345" r="108" fill="#ffe09e" opacity="0.48" filter="url(#blurBig)"/>
+
+  <!-- Basketball hoop, backboard & net silhouette -->
+  <g>
+    <!-- Pole -->
+    <rect x="408" y="210" width="14" height="310" fill="#17101c"/>
+    <path d="M408 242 L348 242" stroke="#17101c" stroke-width="10"/>
+    <!-- Translucent glass backboard -->
+    <rect x="218" y="168" width="164" height="106" rx="6" fill="#22172c" fill-opacity="0.65" stroke="#ffd88a" stroke-opacity="0.7" stroke-width="3.5"/>
+    <rect x="272" y="218" width="56" height="44" rx="2" stroke="#f59e0b" stroke-width="3" fill="none"/>
+    <!-- Orange rim -->
+    <ellipse cx="300" cy="264" rx="34" ry="7" stroke="#ff7324" stroke-width="5.5" fill="none"/>
+    <!-- White mesh net -->
+    <g stroke="#fff2d6" stroke-opacity="0.72" stroke-width="1.8">
+      <line x1="270" y1="266" x2="282" y2="320"/>
+      <line x1="286" y1="269" x2="294" y2="322"/>
+      <line x1="300" y1="270" x2="300" y2="323"/>
+      <line x1="314" y1="269" x2="306" y2="322"/>
+      <line x1="330" y1="266" x2="318" y2="320"/>
+      <line x1="276" y1="284" x2="324" y2="284"/>
+      <line x1="279" y1="302" x2="321" y2="302"/>
+      <line x1="283" y1="318" x2="317" y2="318"/>
+    </g>
+  </g>
+
+  <!-- Court horizon & three-point arc -->
+  <rect x="0" y="510" width="600" height="290" fill="url(#courtFloor)"/>
+  <g stroke="#f59e0b" stroke-opacity="0.28" stroke-width="2.5">
+    <line x1="0" y1="510" x2="600" y2="510"/>
+    <path d="M55 800 C110 585 490 585 545 800" fill="none"/>
+    <line x1="190" y1="510" x2="110" y2="800"/>
+    <line x1="410" y1="510" x2="490" y2="800"/>
+  </g>
+
+  <!-- Silhouetted #10 Basketball Captain + Schoolgirl Vũ Hạ -->
+  <g>
+    <!-- Trần Gia Bách (tall athletic silhouette holding basketball at hip) -->
+    <path d="M214 282 C230 264 268 266 278 292 C284 310 278 330 270 344 C294 358 314 388 320 445 L335 705 L182 705 L194 452 C196 396 208 362 224 344 C210 328 202 300 214 282 Z" fill="#120d1a" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2"/>
+    <!-- Jersey #10 highlight -->
+    <text x="249" y="458" text-anchor="middle" fill="#f59e0b" fill-opacity="0.65" font-family="Arial Black, sans-serif" font-size="38" font-weight="900">10</text>
+    <!-- Basketball under arm -->
+    <circle cx="176" cy="462" r="42" fill="url(#ballGrad)" stroke="#3d1706" stroke-width="2"/>
+    <path d="M138 456 C164 468 188 468 214 456" stroke="#3d1706" stroke-width="2.5" fill="none"/>
+    <path d="M174 420 C162 448 164 476 178 503" stroke="#3d1706" stroke-width="2.5" fill="none"/>
+
+    <!-- Vũ Hạ (poised schoolgirl silhouette on right) -->
+    <path d="M372 340 C385 325 414 328 422 348 C428 364 424 378 418 390 C434 404 448 426 452 468 L466 705 L336 705 L350 470 C352 428 364 404 378 390 C368 376 364 354 372 340 Z" fill="#140e1d" stroke="#f7a8c4" stroke-opacity="0.52" stroke-width="2"/>
+  </g>
+
+  <!-- Foreground iconic props: Pink Love Letter + Strawberry Milk Carton -->
+  <g transform="translate(132 632) rotate(-8)">
+    <!-- Soft shadow -->
+    <ellipse cx="42" cy="84" rx="72" ry="16" fill="#000" opacity="0.6" filter="url(#flare)"/>
+    <!-- Strawberry milk carton -->
+    <g transform="translate(-14 -24)">
+      <!-- Bent white straw -->
+      <path d="M36 -26 L46 -46 L68 -40" stroke="#fff7fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <!-- Carton top gable -->
+      <polygon points="8,0 24,-22 52,-22 64,0" fill="#ffe8f1" stroke="#d97196" stroke-width="2"/>
+      <!-- Carton body -->
+      <rect x="8" y="0" width="56" height="88" rx="4" fill="url(#milkPink)" stroke="#ffe5ef" stroke-opacity="0.7" stroke-width="2"/>
+      <!-- Cute strawberry emblem -->
+      <circle cx="36" cy="46" r="13" fill="#ff5478"/>
+      <path d="M29 35 L36 29 L43 35 Z" fill="#40d888"/>
+    </g>
+
+    <!-- Pink Love Letter Envelope leaning beside milk -->
+    <g transform="translate(48 16) rotate(12)">
+      <rect x="0" y="0" width="112" height="74" rx="6" fill="#ffd9e8" stroke="#f08bb1" stroke-width="2.5"/>
+      <path d="M2 4 L56 44 L110 4" stroke="#e06794" stroke-width="2.5" fill="none"/>
+      <!-- Heart sticker seal -->
+      <path d="M56 50 C56 50 42 40 42 32 C42 27 46 24 50 24 C53 24 55 26 56 28 C57 26 59 24 62 24 C66 24 70 27 70 32 C70 40 56 50 56 50 Z" fill="#e84068"/>
+    </g>
+  </g>
+
+  <!-- Floating golden dusk dust & lens particles -->
+  <g fill="#ffe299" opacity="0.82" filter="url(#flare)">
+    <circle cx="155" cy="245" r="3.5"/>
+    <circle cx="448" cy="295" r="3"/>
+    <circle cx="322" cy="415" r="2.8"/>
+    <circle cx="510" cy="590" r="3.5"/>
+  </g>
+
+  <ellipse cx="300" cy="805" rx="340" ry="85" fill="#f59e0b" opacity="0.22" filter="url(#blurBig)"/>
+  <rect width="600" height="800" fill="none" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="2"/>
+</svg>

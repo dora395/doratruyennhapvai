@@ -54,7 +54,7 @@ export function AiSettingsModal({ settings, onSave, onClose }: AiSettingsModalPr
         </div>
 
         <div className="mt-4 rounded-xl border border-white/[0.07] bg-[#1a1726] p-3.5 text-xs leading-relaxed text-[#b6b0c7]">
-          Bạn <strong className="text-[#f5f1e8]">không cần API Key</strong> để đọc trọn vẹn cả 5 truyện tương tác phân nhánh (20 kết cục & hỗ trợ tự nhập thoại). Nếu muốn AI viết tiếp diễn biến tự do không giới hạn, hãy dán Google Gemini API Key bên dưới.
+          Bạn <strong className="text-[#f5f1e8]">không cần API Key</strong> để đọc trọn vẹn cả 7 truyện tương tác phân nhánh (28 kết cục & hỗ trợ tự nhập thoại). Nếu muốn AI viết tiếp diễn biến tự do không giới hạn, hãy dán Google Gemini API Key bên dưới.
         </div>
 
         <div className="mt-4 space-y-3.5">

@@ -16,6 +16,7 @@ type GenreFilter = 'all' | GenreSlug
 const GENRE_FILTERS: Array<{ key: GenreFilter; label: string; dot?: string }> = [
   { key: 'all', label: 'Tất cả' },
   { key: 'ngon-tinh', label: 'Ngôn Tình', dot: '#e86080' },
+  { key: 'hoc-duong', label: 'Học Đường', dot: '#f0c040' },
   { key: 'kinh-di', label: 'Kinh Dị · Sinh Tồn', dot: '#e84050' },
   { key: 'tu-tien', label: 'Tu Tiên · Kiếm Hiệp', dot: '#40d888' },
   { key: 'trinh-tham', label: 'Trinh Thám · Phá Án', dot: '#4060c8' },
@@ -33,6 +34,7 @@ export function HomeView({
   const [heroIndex, setHeroIndex] = useState(0)
   const [genreFilter, setGenreFilter] = useState<GenreFilter>('all')
 
+  const heroStories = stories.slice(0, 5)
   const filteredStories =
     genreFilter === 'all' ? stories : stories.filter((s) => s.genreSlug === genreFilter)
 
@@ -45,7 +47,7 @@ export function HomeView({
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-medium tracking-wide text-[#f0c040]">
-              Truyện đề cử · 5 thế giới, {totalEndings} kết cục chờ bạn mở khóa
+              Truyện đề cử · {stories.length} thế giới, {totalEndings} kết cục chờ bạn mở khóa
             </p>
             <h1 className="font-display mt-1 text-2xl font-extrabold tracking-tight text-[#f7f4ee] sm:text-3xl">
               Bạn là nhân vật chính
@@ -58,7 +60,7 @@ export function HomeView({
 
         {/* Desktop 5-panel accordion stage */}
         <div className="hidden h-[470px] gap-2.5 md:flex">
-          {stories.map((story, idx) => {
+          {heroStories.map((story, idx) => {
             const isActive = idx === heroIndex
             const saved = sessions[story.id]
             const unlockedCount = unlockedEndings[story.id]?.length ?? 0
@@ -207,7 +209,7 @@ export function HomeView({
         {/* Mobile hero card + 5-story scrollable switcher */}
         <div className="md:hidden">
           {(() => {
-            const story = stories[heroIndex]
+            const story = heroStories[heroIndex] ?? heroStories[0]
             const saved = sessions[story.id]
             return (
               <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#14121d]">
@@ -262,7 +264,7 @@ export function HomeView({
           })()}
 
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-            {stories.map((s, idx) => (
+            {heroStories.map((s, idx) => (
               <button
                 key={s.id}
                 type="button"
@@ -452,9 +454,11 @@ export function HomeView({
       <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/[0.08] bg-[#14121d]/80 p-6 sm:grid-cols-3">
           <div>
-            <div className="text-sm font-bold text-[#f0c040]">5 thể loại, {totalEndings} kết cục</div>
+            <div className="text-sm font-bold text-[#f0c040]">
+              {stories.length} truyện, {totalEndings} kết cục
+            </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#9a94ad]">
-              Từ Ngôn Tình, Kinh Dị Sinh Tồn đến Tu Tiên Kiếm Hiệp, Trinh Thám Phòng Kín và Cung Đấu Cổ Trang.
+              Từ Ngôn Tình, Học Đường, Kinh Dị Sinh Tồn đến Tu Tiên Kiếm Hiệp, Trinh Thám Phòng Kín và Cung Đấu Cổ Trang.
             </p>
           </div>
           <div>

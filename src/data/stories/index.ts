@@ -3,10 +3,14 @@ import { anMangDemMuaPhoCo } from './anMangDemMuaPhoCo'
 import { hauCungPhongVan } from './hauCungPhongVan'
 import { hopDongHonNhan } from './hopDongHonNhan'
 import { kiemDaoDocTon } from './kiemDaoDocTon'
+import { loLemHocDuong } from './loLemHocDuong'
 import { rungThiengNuocDoc } from './rungThiengNuocDoc'
+import { sanBongTinhYeu } from './sanBongTinhYeu'
 
 export const STORIES: StoryDefinition[] = [
   hopDongHonNhan,
+  loLemHocDuong,
+  sanBongTinhYeu,
   rungThiengNuocDoc,
   kiemDaoDocTon,
   anMangDemMuaPhoCo,

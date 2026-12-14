@@ -66,7 +66,13 @@ export interface StoryNode {
   defaultCustomReaction?: string
 }
 
-export type GenreSlug = 'ngon-tinh' | 'kinh-di' | 'tu-tien' | 'trinh-tham' | 'cung-dau'
+export type GenreSlug =
+  | 'ngon-tinh'
+  | 'kinh-di'
+  | 'tu-tien'
+  | 'trinh-tham'
+  | 'cung-dau'
+  | 'hoc-duong'
 
 export interface StoryDefinition {
   id: string
