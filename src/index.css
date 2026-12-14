@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #0d0c12;
+    --bg-surface: #14121d;
+    --bg-elevated: #1c1928;
+    --ink-primary: #f2efe9;
+    --ink-secondary: #9a94ad;
+    --accent-gold: #f0c040;
+    --accent-gold-hover: #f7d164;
+  }
+
+  html {
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-void);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(240, 192, 64, 0.06), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 15% 40%, rgba(232, 96, 128, 0.045), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 60%, rgba(232, 64, 80, 0.045), transparent 60%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0c12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(240, 192, 64, 0.22);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(240, 192, 64, 0.42);
+  }
+}
+
+.font-display {
+  font-family: "Archivo", "Be Vietnam Pro", sans-serif;
+}
+
+.font-prose {
+  font-family: "Literata", Georgia, "Times New Roman", serif;
+}
+
+.speech {
+  color: #f8ecd2;
+}
+
+.poster-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+.poster-lift:hover {
+  transform: translateY(-4px);
+}
+
+.rail-dot {
+  box-shadow: 0 0 10px currentColor;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-turn {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-turn,
+  .poster-lift {
+    animation: none;
+    transition: none;
+  }
+}
