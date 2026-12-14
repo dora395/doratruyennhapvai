@@ -118,9 +118,10 @@ export function App() {
       ? getStoryById(route.storyId) ?? STORIES[0]
       : undefined
 
-  const otherStory = currentStory
-    ? STORIES.find((s) => s.id !== currentStory.id)
-    : undefined
+  const otherStories = currentStory
+    ? STORIES.filter((s) => s.id !== currentStory.id)
+    : []
+  const nextRecommendedStory = otherStories[0]
 
   // Ensure reader always has a valid session
   const activeReaderSession =
@@ -166,7 +167,7 @@ export function App() {
       {route.view === 'story' && currentStory && (
         <StoryDetailView
           story={currentStory}
-          otherStory={otherStory}
+          otherStories={otherStories}
           savedSession={sessions[currentStory.id]}
           unlockedEndingIds={unlockedEndings[currentStory.id] ?? []}
           onBack={() => navigateHash('/')}
@@ -179,7 +180,7 @@ export function App() {
       {route.view === 'reader' && currentStory && activeReaderSession && (
         <ReaderView
           story={currentStory}
-          otherStory={otherStory}
+          otherStory={nextRecommendedStory}
           session={activeReaderSession}
           settings={settings}
           unlockedEndingIds={unlockedEndings[currentStory.id] ?? []}

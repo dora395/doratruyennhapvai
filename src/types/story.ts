@@ -66,12 +66,14 @@ export interface StoryNode {
   defaultCustomReaction?: string
 }
 
+export type GenreSlug = 'ngon-tinh' | 'kinh-di' | 'tu-tien' | 'trinh-tham' | 'cung-dau'
+
 export interface StoryDefinition {
   id: string
   slug: string
   title: string
   genre: string
-  genreSlug: 'ngon-tinh' | 'kinh-di'
+  genreSlug: GenreSlug
   subgenres: string[]
   accentColor: string
   glowColor: string

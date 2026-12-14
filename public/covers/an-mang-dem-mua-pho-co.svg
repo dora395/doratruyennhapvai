@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" fill="none">
+  <defs>
+    <linearGradient id="bgNight" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#091024"/>
+      <stop offset="45%" stop-color="#132248"/>
+      <stop offset="100%" stop-color="#090a12"/>
+    </linearGradient>
+    <radialGradient id="lightningGlow" cx="68%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#8ec5ff" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#4060c8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#091024" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sconceWarm" cx="18%" cy="34%" r="32%">
+      <stop offset="0%" stop-color="#f5c65c" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#d48832" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0d0c12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flashBeam" x1="0" y1="0" x2="1" y2="0.7">
+      <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#f0c040" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f0c040" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floorReflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151b32"/>
+      <stop offset="100%" stop-color="#07080e"/>
+    </linearGradient>
+    <linearGradient id="watchRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7e2a8"/>
+      <stop offset="50%" stop-color="#c99b3b"/>
+      <stop offset="100%" stop-color="#6e501c"/>
+    </linearGradient>
+    <radialGradient id="watchFace" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f7f2e3"/>
+      <stop offset="70%" stop-color="#d8ccb3"/>
+      <stop offset="100%" stop-color="#9e9078"/>
+    </radialGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="heavyBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <clipPath id="archWindow">
+      <path d="M310 190 A115 115 0 0 1 540 190 L540 490 L310 490 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep stormy colonial foyer backdrop -->
+  <rect width="600" height="800" fill="url(#bgNight)"/>
+  <rect width="600" height="800" fill="url(#lightningGlow)"/>
+  <rect width="600" height="800" fill="url(#sconceWarm)"/>
+
+  <!-- Subtle wainscoting wall panels -->
+  <g stroke="#293963" stroke-opacity="0.32" stroke-width="2">
+    <rect x="28" y="60" width="230" height="440" rx="4"/>
+    <rect x="44" y="80" width="198" height="260" rx="2"/>
+    <rect x="44" y="362" width="198" height="118" rx="2"/>
+  </g>
+
+  <!-- Locked heavy colonial wooden study door on left-center -->
+  <g opacity="0.88">
+    <rect x="52" y="135" width="182" height="390" rx="6" fill="#17131e" stroke="#3c3040" stroke-width="3"/>
+    <rect x="70" y="160" width="146" height="145" rx="3" fill="#120f18" stroke="#46374b" stroke-width="2"/>
+    <rect x="70" y="328" width="146" height="165" rx="3" fill="#120f18" stroke="#46374b" stroke-width="2"/>
+    <!-- Brass lock plate & keyhole -->
+    <rect x="196" y="330" width="16" height="46" rx="8" fill="url(#watchRim)"/>
+    <circle cx="204" cy="347" r="4" fill="#0d0c12"/>
+    <path d="M202 350 L206 350 L207 363 L201 363 Z" fill="#0d0c12"/>
+  </g>
+
+  <!-- Tall French-colonial arched storm window -->
+  <g clip-path="url(#archWindow)">
+    <rect x="305" y="70" width="240" height="430" fill="#0d1b3d"/>
+    <!-- Distant Hanoi colonial rooftops & trees in lightning -->
+    <path d="M305 420 L345 380 L385 405 L430 355 L480 390 L545 340 L545 500 L305 500 Z" fill="#091229"/>
+    <!-- Lightning bolt -->
+    <path d="M465 82 L442 155 L468 164 L424 252 L448 258 L402 340" stroke="#e2f1ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>
+    <path d="M465 82 L442 155 L468 164 L424 252" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Rain streaks inside glass -->
+    <g stroke="#8fb8ff" stroke-opacity="0.34" stroke-width="1.3">
+      <line x1="330" y1="90" x2="305" y2="210"/>
+      <line x1="365" y1="75" x2="332" y2="235"/>
+      <line x1="402" y1="95" x2="368" y2="265"/>
+      <line x1="440" y1="88" x2="405" y2="255"/>
+      <line x1="485" y1="100" x2="442" y2="295"/>
+      <line x1="525" y1="115" x2="480" y2="335"/>
+      <line x1="355" y1="260" x2="320" y2="440"/>
+      <line x1="415" y1="280" x2="375" y2="475"/>
+      <line x1="475" y1="295" x2="435" y2="485"/>
+      <line x1="530" y1="270" x2="495" y2="465"/>
+    </g>
+  </g>
+  <!-- Arched window mullions & frame -->
+  <path d="M310 190 A115 115 0 0 1 540 190 L540 490 L310 490 Z" stroke="#2f4375" stroke-width="7"/>
+  <line x1="425" y1="75" x2="425" y2="490" stroke="#24355e" stroke-width="5"/>
+  <line x1="310" y1="205" x2="540" y2="205" stroke="#24355e" stroke-width="5"/>
+  <line x1="310" y1="345" x2="540" y2="345" stroke="#24355e" stroke-width="5"/>
+
+  <!-- Warm antique wall sconce on left -->
+  <g>
+    <path d="M100 260 Q114 275 114 294" stroke="#b98a38" stroke-width="3" fill="none"/>
+    <ellipse cx="114" cy="252" rx="14" ry="20" fill="#ffe49e" filter="url(#softGlow)" opacity="0.9"/>
+    <ellipse cx="114" cy="252" rx="7" ry="11" fill="#ffffff"/>
+  </g>
+
+  <!-- Marble checkered dark floor -->
+  <rect x="0" y="520" width="600" height="280" fill="url(#floorReflect)"/>
+  <g stroke="#39528f" stroke-opacity="0.16" stroke-width="1.5">
+    <line x1="0" y1="520" x2="600" y2="520"/>
+    <line x1="120" y1="520" x2="-40" y2="800"/>
+    <line x1="250" y1="520" x2="155" y2="800"/>
+    <line x1="380" y1="520" x2="430" y2="800"/>
+    <line x1="490" y1="520" x2="640" y2="800"/>
+    <line x1="0" y1="575" x2="600" y2="575"/>
+    <line x1="0" y1="645" x2="600" y2="645"/>
+    <line x1="0" y1="730" x2="600" y2="730"/>
+  </g>
+
+  <!-- Volumetric flashlight beam from detective -->
+  <polygon points="292,438 565,575 452,775 278,452" fill="url(#flashBeam)"/>
+
+  <!-- Atmospheric detective silhouette (Trần Minh Khuê in trench coat) -->
+  <g>
+    <!-- Soft royal-blue rim highlight -->
+    <path d="M214 252 C230 232 268 234 278 258 C286 276 282 296 276 312 C288 326 306 348 312 385 L318 430 L282 446 L272 414 L268 485 L292 670 L165 670 L185 485 L178 408 C176 365 190 330 212 315 C203 296 202 268 214 252 Z" fill="#0b0d17" stroke="#5b82e0" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- Coat lapel & belt highlights -->
+    <path d="M225 322 L248 398 L266 324" stroke="#3c548f" stroke-width="2" fill="none"/>
+    <line x1="186" y1="468" x2="270" y2="468" stroke="#6d5630" stroke-width="5"/>
+    <rect x="224" y="462" width="14" height="12" rx="2" stroke="#f0c040" stroke-width="2" fill="#121420"/>
+    <!-- Brass pocket flashlight -->
+    <rect x="278" y="434" width="22" height="10" rx="3" transform="rotate(24 278 434)" fill="url(#watchRim)"/>
+  </g>
+
+  <!-- Foreground signature clue: Cracked Silver Pocket Watch frozen at 22:40 -->
+  <g transform="translate(425 655) rotate(-14)">
+    <!-- Shadow on marble -->
+    <ellipse cx="6" cy="54" rx="76" ry="20" fill="#000000" opacity="0.65" filter="url(#softGlow)"/>
+    <!-- Delicate chain trailing away -->
+    <path d="M-45 -58 C-95 -75 -115 -20 -165 -12 C-200 -6 -225 22 -250 38" stroke="#d8b25a" stroke-width="3" stroke-dasharray="6 4" fill="none" opacity="0.8"/>
+    <!-- Watch crown & ring -->
+    <circle cx="0" cy="-76" r="13" stroke="url(#watchRim)" stroke-width="4.5" fill="none"/>
+    <rect x="-8" y="-65" width="16" height="12" rx="3" fill="url(#watchRim)"/>
+    <!-- Outer antique silver-gold case -->
+    <circle cx="0" cy="0" r="60" fill="url(#watchRim)" stroke="#fff0c2" stroke-opacity="0.5" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="51" fill="url(#watchFace)" stroke="#5c4723" stroke-width="2"/>
+    <!-- Hour tick marks -->
+    <g stroke="#2a221a" stroke-width="2.4" stroke-linecap="round">
+      <line x1="0" y1="-44" x2="0" y2="-36"/>
+      <line x1="0" y1="36" x2="0" y2="44"/>
+      <line x1="-44" y1="0" x2="-36" y2="0"/>
+      <line x1="36" y1="0" x2="44" y2="0"/>
+      <line x1="22" y1="-38" x2="18" y2="-31"/>
+      <line x1="38" y1="-22" x2="31" y2="-18"/>
+      <line x1="38" y1="22" x2="31" y2="18"/>
+      <line x1="22" y1="38" x2="18" y2="31"/>
+      <line x1="-22" y1="38" x2="-18" y2="31"/>
+      <line x1="-38" y1="22" x2="-31" y2="18"/>
+      <line x1="-38" y1="-22" x2="-31" y2="-18"/>
+      <line x1="-22" y1="-38" x2="-18" y2="-31"/>
+    </g>
+    <!-- Hands frozen at 22:40 (10:40) -->
+    <line x1="0" y1="0" x2="-22" y2="-16" stroke="#18141c" stroke-width="4" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-32" y2="18" stroke="#18141c" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4.5" fill="#9a2b2b"/>
+    <!-- Cracked glass lines -->
+    <g stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.3">
+      <path d="M-18 -46 L2 -10 L36 -28"/>
+      <path d="M2 -10 L18 44"/>
+      <path d="M2 -10 L-42 12"/>
+    </g>
+  </g>
+
+  <!-- Atmospheric mist & cinematic vignette -->
+  <ellipse cx="300" cy="790" rx="340" ry="90" fill="#233a7a" opacity="0.22" filter="url(#heavyBlur)"/>
+  <rect width="600" height="800" fill="none" stroke="#4060c8" stroke-opacity="0.22" stroke-width="2"/>
+</svg>

@@ -59,7 +59,7 @@ export function LibraryView({
               Chưa có lịch sử đọc nào
             </p>
             <p className="mt-1 text-xs text-[#9a94ad]">
-              Chọn một trong 2 truyện dưới đây để bắt đầu nhập vai — tiến độ sẽ tự động lưu lại.
+              Chọn một trong {stories.length} truyện bên dưới để bắt đầu nhập vai — tiến độ sẽ tự động lưu lại.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               {stories.map((story) => (

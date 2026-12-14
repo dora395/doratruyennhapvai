@@ -1,6 +1,6 @@
 import { BookOpen, Clock, Play, Sparkles, Trophy, Users } from 'lucide-react'
 import { useState } from 'react'
-import type { SavedSession, StoryDefinition } from '../types/story'
+import type { GenreSlug, SavedSession, StoryDefinition } from '../types/story'
 
 interface HomeViewProps {
   stories: StoryDefinition[]
@@ -11,7 +11,16 @@ interface HomeViewProps {
   onResumeStory: (story: StoryDefinition) => void
 }
 
-type GenreFilter = 'all' | 'ngon-tinh' | 'kinh-di'
+type GenreFilter = 'all' | GenreSlug
+
+const GENRE_FILTERS: Array<{ key: GenreFilter; label: string; dot?: string }> = [
+  { key: 'all', label: 'Tất cả' },
+  { key: 'ngon-tinh', label: 'Ngôn Tình', dot: '#e86080' },
+  { key: 'kinh-di', label: 'Kinh Dị · Sinh Tồn', dot: '#e84050' },
+  { key: 'tu-tien', label: 'Tu Tiên · Kiếm Hiệp', dot: '#40d888' },
+  { key: 'trinh-tham', label: 'Trinh Thám · Phá Án', dot: '#4060c8' },
+  { key: 'cung-dau', label: 'Cung Đấu · Cổ Trang', dot: '#e06840' },
+]
 
 export function HomeView({
   stories,
@@ -27,26 +36,28 @@ export function HomeView({
   const filteredStories =
     genreFilter === 'all' ? stories : stories.filter((s) => s.genreSlug === genreFilter)
 
+  const totalEndings = stories.reduce((sum, s) => sum + s.totalEndings, 0)
+
   return (
     <div className="pb-24 md:pb-16">
-      {/* Interactive Expanding Dual-Story Hero (inspired by truyennhapvai.com) */}
+      {/* 5-Panel Interactive Horizontal Accordion Hero (faithful to truyennhapvai.com) */}
       <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-medium tracking-wide text-[#f0c040]">
-              Truyện đề cử · Chọn vai và viết tiếp số phận
+              Truyện đề cử · 5 thế giới, {totalEndings} kết cục chờ bạn mở khóa
             </p>
             <h1 className="font-display mt-1 text-2xl font-extrabold tracking-tight text-[#f7f4ee] sm:text-3xl">
               Bạn là nhân vật chính
             </h1>
           </div>
-          <p className="hidden text-xs text-[#9a94ad] sm:block">
-            Nhấn vào bìa truyện bên cạnh để chuyển nhanh
+          <p className="hidden text-xs text-[#9a94ad] md:block">
+            Nhấn vào các dải bìa truyện bên cạnh để chuyển nhanh
           </p>
         </div>
 
-        {/* Desktop horizontal accordion stage */}
-        <div className="hidden h-[460px] gap-3 md:flex">
+        {/* Desktop 5-panel accordion stage */}
+        <div className="hidden h-[470px] gap-2.5 md:flex">
           {stories.map((story, idx) => {
             const isActive = idx === heroIndex
             const saved = sessions[story.id]
@@ -59,20 +70,20 @@ export function HomeView({
                   if (!isActive) setHeroIndex(idx)
                 }}
                 style={{
-                  flex: isActive ? '2.65 1 0%' : '0.85 1 0%',
+                  flex: isActive ? '5.2 1 0%' : '0.88 1 0%',
                   boxShadow: isActive ? `0 22px 60px -24px ${story.glowColor}` : undefined,
                 }}
-                className={`group relative overflow-hidden rounded-2xl border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`group relative min-w-[74px] overflow-hidden rounded-2xl border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isActive
                     ? 'border-white/15 bg-[#14121d]'
-                    : 'cursor-pointer border-white/[0.07] bg-[#13111c] hover:border-white/20'
+                    : 'cursor-pointer border-white/[0.07] bg-[#13111c] hover:border-white/25'
                 }`}
               >
                 <img
                   src={story.coverImage}
                   alt={story.title}
                   className={`h-full w-full object-cover object-top transition-transform duration-700 ${
-                    isActive ? 'scale-[1.02]' : 'scale-105 brightness-60 group-hover:brightness-75'
+                    isActive ? 'scale-[1.02]' : 'scale-105 brightness-50 group-hover:brightness-75'
                   }`}
                 />
 
@@ -80,8 +91,8 @@ export function HomeView({
                 <div
                   className={`absolute inset-0 transition-opacity duration-500 ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#0d0c12]/95 via-[#0d0c12]/72 to-[#0d0c12]/15'
-                      : 'bg-gradient-to-t from-[#0d0c12]/95 via-[#0d0c12]/45 to-[#0d0c12]/35'
+                      ? 'bg-gradient-to-r from-[#0d0c12]/95 via-[#0d0c12]/72 to-[#0d0c12]/12'
+                      : 'bg-gradient-to-t from-[#0d0c12]/95 via-[#0d0c12]/45 to-[#0d0c12]/40'
                   }`}
                 />
 
@@ -90,18 +101,18 @@ export function HomeView({
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-1"
                   style={{
                     background: `linear-gradient(90deg, transparent, ${story.accentColor}, transparent)`,
-                    opacity: isActive ? 0.9 : 0.45,
+                    opacity: isActive ? 0.95 : 0.55,
                   }}
                 />
 
                 {isActive ? (
-                  <div className="absolute inset-0 flex flex-col justify-end p-8 lg:max-w-[78%]">
+                  <div className="absolute inset-0 flex flex-col justify-end p-7 lg:max-w-[76%] lg:p-8">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-md"
                         style={{
                           borderColor: `${story.accentColor}55`,
-                          backgroundColor: `${story.accentColor}20`,
+                          backgroundColor: `${story.accentColor}22`,
                           color: '#fff',
                         }}
                       >
@@ -114,7 +125,7 @@ export function HomeView({
                       {story.subgenres.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[11px] text-[#c7c1d6] backdrop-blur-md"
+                          className="rounded-full border border-white/10 bg-black/45 px-2.5 py-1 text-[11px] text-[#c7c1d6] backdrop-blur-md"
                         >
                           {tag}
                         </span>
@@ -173,26 +184,19 @@ export function HomeView({
                     </div>
                   </div>
                 ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-between p-5 text-center">
+                  /* Vertical rotated strip title matching truyennhapvai.com's 5-panel accordion */
+                  <div className="absolute inset-0 flex flex-col items-center justify-between py-5">
                     <span
-                      className="rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md"
+                      className="rail-dot h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: story.accentColor, color: story.accentColor }}
+                    />
+                    <span
+                      className="font-display whitespace-nowrap text-sm font-bold tracking-wide text-white/90 drop-shadow transition-colors group-hover:text-[#f7d56a]"
+                      style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
                     >
-                      {story.genre}
+                      {story.title}
                     </span>
-
-                    <div className="flex flex-col items-center">
-                      <span
-                        className="rail-dot mb-3 h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: story.accentColor, color: story.accentColor }}
-                      />
-                      <span className="font-display text-lg font-bold leading-snug text-white drop-shadow">
-                        {story.title}
-                      </span>
-                      <span className="mt-1.5 text-xs text-[#c7c1d6]">{story.protagonist}</span>
-                      <span className="mt-3 rounded-full border border-[#f0c040]/40 bg-[#f0c040]/15 px-3 py-1 text-[11px] font-semibold text-[#f7d56a]">
-                        Nhấn để xem
-                      </span>
-                    </div>
+                    <span className="text-[11px] font-bold text-white/60">0{idx + 1}</span>
                   </div>
                 )}
               </div>
@@ -200,7 +204,7 @@ export function HomeView({
           })}
         </div>
 
-        {/* Mobile hero card + switcher */}
+        {/* Mobile hero card + 5-story scrollable switcher */}
         <div className="md:hidden">
           {(() => {
             const story = stories[heroIndex]
@@ -257,13 +261,13 @@ export function HomeView({
             )
           })()}
 
-          <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {stories.map((s, idx) => (
               <button
                 key={s.id}
                 type="button"
                 onClick={() => setHeroIndex(idx)}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                className={`flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors ${
                   idx === heroIndex
                     ? 'border-[#f0c040]/60 bg-[#f0c040]/12 text-[#f7d56a]'
                     : 'border-white/[0.08] bg-[#14121d] text-[#9a94ad]'
@@ -273,7 +277,7 @@ export function HomeView({
                   className="h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: s.accentColor }}
                 />
-                <span className="truncate">{s.title}</span>
+                <span>{s.title}</span>
               </button>
             ))}
           </div>
@@ -282,7 +286,7 @@ export function HomeView({
 
       {/* Catalog Section with genre filter pills & poster cards */}
       <section className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-2.5">
             <span className="rail-dot h-2.5 w-2.5 rounded-full bg-[#f0c040] text-[#f0c040]" />
             <h2 className="font-display text-xl font-bold text-[#f5f1e8] sm:text-2xl">
@@ -294,31 +298,32 @@ export function HomeView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                { key: 'all', label: 'Tất cả' },
-                { key: 'ngon-tinh', label: 'Ngôn Tình' },
-                { key: 'kinh-di', label: 'Kinh Dị · Sinh Tồn' },
-              ] as const
-            ).map((pill) => (
+            {GENRE_FILTERS.map((pill) => (
               <button
                 key={pill.key}
                 type="button"
                 onClick={() => setGenreFilter(pill.key)}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
                   genreFilter === pill.key
                     ? 'border-[#f0c040]/60 bg-[#f0c040]/15 text-[#f7d56a]'
                     : 'border-white/[0.08] bg-[#14121d] text-[#9a94ad] hover:border-white/20 hover:text-[#f2efe9]'
                 }`}
               >
+                {pill.dot && (
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: pill.dot }}
+                  />
+                )}
                 {pill.label}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {filteredStories.map((story, idx) => {
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {filteredStories.map((story) => {
+            const globalRank = stories.findIndex((s) => s.id === story.id) + 1
             const saved = sessions[story.id]
             const unlockedCount = unlockedEndings[story.id]?.length ?? 0
 
@@ -352,7 +357,7 @@ export function HomeView({
                     className="font-display pointer-events-none absolute -bottom-2 left-3 text-6xl font-extrabold leading-none opacity-90 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
                     style={{ color: story.accentColor }}
                   >
-                    {idx + 1}
+                    {globalRank}
                   </span>
                 </button>
 
@@ -443,25 +448,25 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Feature strip: why Dora Truyện Nhập Vai */}
+      {/* Feature strip */}
       <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/[0.08] bg-[#14121d]/80 p-6 sm:grid-cols-3">
           <div>
-            <div className="text-sm font-bold text-[#f0c040]">Chọn nhanh hoặc tự viết lời thoại</div>
+            <div className="text-sm font-bold text-[#f0c040]">5 thể loại, {totalEndings} kết cục</div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#9a94ad]">
-              Mỗi bước ngoặt đều có 3 lựa chọn phân nhánh kèm khung tự gõ hành động hoặc thoại của riêng bạn.
+              Từ Ngôn Tình, Kinh Dị Sinh Tồn đến Tu Tiên Kiếm Hiệp, Trinh Thám Phòng Kín và Cung Đấu Cổ Trang.
             </p>
           </div>
           <div>
-            <div className="text-sm font-bold text-[#f0c040]">Chơi ngay không cần đăng nhập</div>
+            <div className="text-sm font-bold text-[#f0c040]">Chọn nhanh hoặc tự viết thoại</div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#9a94ad]">
-              Mở truyện trực tiếp với 2 nhịp đọc (Vừa phải / Ngắn gọn), tự lưu tiến độ và bộ sưu tập kết cục trên trình duyệt.
+              Mở truyện trực tiếp không cần đăng nhập, đổi nhịp đọc linh hoạt và tự gõ hành động của riêng bạn.
             </p>
           </div>
           <div>
             <div className="text-sm font-bold text-[#f0c040]">Hỗ trợ mở rộng AI Gemini</div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#9a94ad]">
-              Trọn vẹn 8 kết cục offline, đồng thời hỗ trợ gắn Gemini API Key cá nhân để sáng tác diễn biến vô hạn.
+              Chơi trọn vẹn offline trên trình duyệt, hoặc gắn Gemini API Key cá nhân để AI sáng tác diễn biến vô hạn.
             </p>
           </div>
         </div>
@@ -476,7 +481,7 @@ export function HomeView({
             </div>
             <p className="mt-1">Bạn là nhân vật chính. Câu chuyện rẽ lối theo lựa chọn của bạn.</p>
           </div>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
             {stories.map((s) => (
               <button
                 key={s.id}

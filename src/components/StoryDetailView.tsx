@@ -3,7 +3,7 @@ import type { SavedSession, StoryDefinition } from '../types/story'
 
 interface StoryDetailViewProps {
   story: StoryDefinition
-  otherStory?: StoryDefinition
+  otherStories: StoryDefinition[]
   savedSession?: SavedSession
   unlockedEndingIds: string[]
   onBack: () => void
@@ -14,7 +14,7 @@ interface StoryDetailViewProps {
 
 export function StoryDetailView({
   story,
-  otherStory,
+  otherStories,
   savedSession,
   unlockedEndingIds,
   onBack,
@@ -195,39 +195,43 @@ export function StoryDetailView({
         </div>
       </div>
 
-      {/* Explore the other story */}
-      {otherStory && (
+      {/* Explore other stories */}
+      {otherStories.length > 0 && (
         <div className="mt-14 border-t border-white/[0.08] pt-8">
           <h2 className="font-display text-lg font-bold text-[#f5f1e8]">
-            Đổi không khí với truyện còn lại
+            Khám phá các thế giới khác
           </h2>
-          <button
-            type="button"
-            onClick={() => onSelectOther(otherStory)}
-            className="poster-lift mt-4 flex w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#14121d] p-4 text-left hover:border-white/20"
-          >
-            <img
-              src={otherStory.coverImage}
-              alt={otherStory.title}
-              className="h-24 w-18 shrink-0 rounded-xl object-cover object-top"
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 text-xs">
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: otherStory.accentColor }}
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {otherStories.slice(0, 4).map((other) => (
+              <button
+                key={other.id}
+                type="button"
+                onClick={() => onSelectOther(other)}
+                className="poster-lift flex w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#14121d] p-4 text-left hover:border-white/20"
+              >
+                <img
+                  src={other.coverImage}
+                  alt={other.title}
+                  className="h-24 w-18 shrink-0 rounded-xl object-cover object-top"
                 />
-                <span style={{ color: otherStory.accentColor }} className="font-semibold">
-                  {otherStory.genre}
-                </span>
-                <span className="text-[#9a94ad]">· Vai {otherStory.protagonist}</span>
-              </div>
-              <div className="font-display mt-1 text-lg font-bold text-[#f5f1e8]">
-                {otherStory.title}
-              </div>
-              <p className="mt-1 line-clamp-2 text-xs text-[#9a94ad]">{otherStory.hook}</p>
-            </div>
-          </button>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 text-xs">
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: other.accentColor }}
+                    />
+                    <span style={{ color: other.accentColor }} className="truncate font-semibold">
+                      {other.genre}
+                    </span>
+                  </div>
+                  <div className="font-display mt-1 truncate text-base font-bold text-[#f5f1e8]">
+                    {other.title}
+                  </div>
+                  <p className="mt-1 line-clamp-2 text-xs text-[#9a94ad]">{other.hook}</p>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </div>
