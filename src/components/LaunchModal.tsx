@@ -181,7 +181,7 @@ export function LaunchModal({
           Đọc và nhập vai ngay
         </button>
         <p className="mt-2.5 text-center text-xs text-[#8b859e]">
-          Không cần đăng nhập · Tự động lưu tiến độ trên trình duyệt
+          Tự động lưu tiến độ và bộ sưu tập kết cục theo tài khoản của bạn
         </p>
       </div>
     </div>

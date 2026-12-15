@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { AiSettingsModal } from './components/AiSettingsModal'
+import { AuthModal } from './components/AuthModal'
 import { HomeView } from './components/HomeView'
 import { LaunchModal } from './components/LaunchModal'
 import { LibraryView } from './components/LibraryView'
 import { Navbar, type ActiveTab } from './components/Navbar'
-import { PasswordGate } from './components/PasswordGate'
 import { ReaderView } from './components/ReaderView'
 import { StoryDetailView } from './components/StoryDetailView'
 import { STORIES, getStoryById } from './data/stories'
+import { loadCurrentUser, logoutAccount, type AuthUser } from './lib/auth'
 import {
   deleteSession,
   loadSessions,
@@ -32,6 +33,11 @@ type RouteState =
   | { view: 'story'; storyId: string }
   | { view: 'reader'; storyId: string }
 
+type PendingReadAction =
+  | { type: 'launch'; story: StoryDefinition }
+  | { type: 'resume'; story: StoryDefinition }
+  | null
+
 function parseHash(): RouteState {
   const hash = window.location.hash.replace(/^#/, '') || '/'
   if (hash === '/tu-truyen') return { view: 'library' }
@@ -47,18 +53,8 @@ function navigateHash(path: string) {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-const GATE_STORAGE_KEY = 'dora_tnv_unlocked_session'
-
-function readGateUnlocked(): boolean {
-  try {
-    return sessionStorage.getItem(GATE_STORAGE_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
 export function App() {
-  const [unlocked, setUnlocked] = useState<boolean>(() => readGateUnlocked())
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => loadCurrentUser())
   const [route, setRoute] = useState<RouteState>(() => parseHash())
   const [sessions, setSessions] = useState<Record<string, SavedSession>>(() => loadSessions())
   const [unlockedEndings, setUnlockedEndings] = useState<Record<string, string[]>>(() =>
@@ -67,6 +63,12 @@ export function App() {
   const [settings, setSettings] = useState<ReaderSettings>(() => loadSettings())
   const [launchStory, setLaunchStory] = useState<StoryDefinition | null>(null)
   const [aiModalOpen, setAiModalOpen] = useState(false)
+  const [authModal, setAuthModal] = useState<{
+    open: boolean
+    mode: 'login' | 'register'
+    reason?: string
+  }>({ open: false, mode: 'login' })
+  const [pendingAction, setPendingAction] = useState<PendingReadAction>(null)
 
   useEffect(() => {
     const onHashChange = () => {
@@ -80,6 +82,20 @@ export function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [route])
+
+  // Guard direct #/doc/:slug navigation when not logged in
+  useEffect(() => {
+    if (route.view === 'reader' && !currentUser) {
+      const targetStory = getStoryById(route.storyId) ?? STORIES[0]
+      setPendingAction({ type: 'resume', story: targetStory })
+      setAuthModal({
+        open: true,
+        mode: 'login',
+        reason: `Bạn cần đăng nhập hoặc đăng ký tài khoản để bắt đầu đọc «${targetStory.title}».`,
+      })
+      navigateHash(`/truyen/${targetStory.slug}`)
+    }
+  }, [route, currentUser])
 
   const handleUpdateSession = (next: SavedSession) => {
     saveSession(next)
@@ -106,13 +122,45 @@ export function App() {
   }
 
   const handleStartFresh = (story: StoryDefinition, style: ReadingStyle, mode: PlayMode) => {
+    if (!currentUser) {
+      setLaunchStory(null)
+      setPendingAction({ type: 'launch', story })
+      setAuthModal({
+        open: true,
+        mode: 'login',
+        reason: `Đăng nhập hoặc tạo tài khoản mới để bắt đầu đọc «${story.title}».`,
+      })
+      return
+    }
     const fresh = createNewSession(story, style, mode)
     handleUpdateSession(fresh)
     setLaunchStory(null)
     navigateHash(`/doc/${story.slug}`)
   }
 
+  const handleRequestLaunch = (story: StoryDefinition) => {
+    if (!currentUser) {
+      setPendingAction({ type: 'launch', story })
+      setAuthModal({
+        open: true,
+        mode: 'login',
+        reason: `Đăng nhập hoặc đăng ký tài khoản trước khi mở đọc «${story.title}».`,
+      })
+      return
+    }
+    setLaunchStory(story)
+  }
+
   const handleResumeStory = (story: StoryDefinition) => {
+    if (!currentUser) {
+      setPendingAction({ type: 'resume', story })
+      setAuthModal({
+        open: true,
+        mode: 'login',
+        reason: `Đăng nhập tài khoản để tiếp tục đọc «${story.title}».`,
+      })
+      return
+    }
     if (!sessions[story.id]) {
       const fresh = createNewSession(story, 'medium', 'interactive')
       handleUpdateSession(fresh)
@@ -120,48 +168,50 @@ export function App() {
     navigateHash(`/doc/${story.slug}`)
   }
 
+  const handleAuthSuccess = (user: AuthUser) => {
+    setCurrentUser(user)
+    setAuthModal({ open: false, mode: 'login' })
+
+    if (pendingAction) {
+      const action = pendingAction
+      setPendingAction(null)
+      if (action.type === 'launch') {
+        setLaunchStory(action.story)
+      } else {
+        if (!sessions[action.story.id]) {
+          const fresh = createNewSession(action.story, 'medium', 'interactive')
+          handleUpdateSession(fresh)
+        }
+        navigateHash(`/doc/${action.story.slug}`)
+      }
+    }
+  }
+
+  const handleLogout = () => {
+    logoutAccount()
+    setCurrentUser(null)
+    setLaunchStory(null)
+    if (route.view === 'reader') {
+      navigateHash('/')
+    }
+  }
+
   const activeTab: ActiveTab = route.view
   const savedCount = Object.keys(sessions).length
   const hasAiKey = settings.geminiApiKey.trim().length > 0
 
-  // Resolve active story when on detail/reader route
   const currentStory =
     route.view === 'story' || route.view === 'reader'
       ? getStoryById(route.storyId) ?? STORIES[0]
       : undefined
 
-  const otherStories = currentStory
-    ? STORIES.filter((s) => s.id !== currentStory.id)
-    : []
+  const otherStories = currentStory ? STORIES.filter((s) => s.id !== currentStory.id) : []
   const nextRecommendedStory = otherStories[0]
 
-  // Ensure reader always has a valid session
   const activeReaderSession =
-    route.view === 'reader' && currentStory
+    route.view === 'reader' && currentStory && currentUser
       ? sessions[currentStory.id] ?? createNewSession(currentStory, 'medium', 'interactive')
       : undefined
-
-  const handleUnlockGate = () => {
-    try {
-      sessionStorage.setItem(GATE_STORAGE_KEY, '1')
-    } catch {
-      // ignore storage errors
-    }
-    setUnlocked(true)
-  }
-
-  const handleLockGate = () => {
-    try {
-      sessionStorage.removeItem(GATE_STORAGE_KEY)
-    } catch {
-      // ignore storage errors
-    }
-    setUnlocked(false)
-  }
-
-  if (!unlocked) {
-    return <PasswordGate onUnlock={handleUnlockGate} />
-  }
 
   return (
     <div className="min-h-screen bg-[#0d0c12] text-[#f2efe9]">
@@ -170,10 +220,12 @@ export function App() {
           activeTab={activeTab}
           savedCount={savedCount}
           hasAiKey={hasAiKey}
+          currentUser={currentUser}
           onNavigateHome={() => navigateHash('/')}
           onNavigateLibrary={() => navigateHash('/tu-truyen')}
           onOpenAiSettings={() => setAiModalOpen(true)}
-          onLockSite={handleLockGate}
+          onOpenAuth={(mode = 'login') => setAuthModal({ open: true, mode })}
+          onLogout={handleLogout}
         />
       )}
 
@@ -183,7 +235,7 @@ export function App() {
           sessions={sessions}
           unlockedEndings={unlockedEndings}
           onSelectStory={(story) => navigateHash(`/truyen/${story.slug}`)}
-          onQuickLaunch={(story) => setLaunchStory(story)}
+          onQuickLaunch={handleRequestLaunch}
           onResumeStory={handleResumeStory}
         />
       )}
@@ -206,13 +258,13 @@ export function App() {
           savedSession={sessions[currentStory.id]}
           unlockedEndingIds={unlockedEndings[currentStory.id] ?? []}
           onBack={() => navigateHash('/')}
-          onOpenLaunch={() => setLaunchStory(currentStory)}
+          onOpenLaunch={() => handleRequestLaunch(currentStory)}
           onResume={() => handleResumeStory(currentStory)}
           onSelectOther={(story) => navigateHash(`/truyen/${story.slug}`)}
         />
       )}
 
-      {route.view === 'reader' && currentStory && activeReaderSession && (
+      {route.view === 'reader' && currentStory && activeReaderSession && currentUser && (
         <ReaderView
           story={currentStory}
           otherStory={nextRecommendedStory}
@@ -228,13 +280,25 @@ export function App() {
         />
       )}
 
-      {launchStory && (
+      {launchStory && currentUser && (
         <LaunchModal
           story={launchStory}
           hasAiKey={hasAiKey}
           onClose={() => setLaunchStory(null)}
           onStart={(style, mode) => handleStartFresh(launchStory, style, mode)}
           onOpenAiSettings={() => setAiModalOpen(true)}
+        />
+      )}
+
+      {authModal.open && (
+        <AuthModal
+          initialMode={authModal.mode}
+          reasonMessage={authModal.reason}
+          onSuccess={handleAuthSuccess}
+          onClose={() => {
+            setAuthModal({ open: false, mode: 'login' })
+            setPendingAction(null)
+          }}
         />
       )}
 
