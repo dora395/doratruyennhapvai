@@ -1,6 +1,6 @@
 import type { ReaderSettings, SavedSession } from '../types/story'
 
-const SESSIONS_KEY = 'dora_tnv_sessions_v1'
+const SESSIONS_KEY = 'dora_tnv_sessions_v2'
 const ENDINGS_KEY = 'dora_tnv_endings_v1'
 const SETTINGS_KEY = 'dora_tnv_settings_v1'
 

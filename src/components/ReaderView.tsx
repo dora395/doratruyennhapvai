@@ -319,9 +319,7 @@ export function ReaderView({
                 <span>
                   {isAiMode
                     ? 'AI Gemini'
-                    : session.style === 'brief'
-                      ? 'Nhịp nhanh'
-                      : 'Chi tiết'}
+                    : `Chương ${lastTurn?.chapter ?? 1}/15 · ${session.style === 'brief' ? 'Nhịp nhanh' : 'Chi tiết'}`}
                 </span>
               </div>
             </div>
