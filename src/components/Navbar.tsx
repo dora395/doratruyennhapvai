@@ -1,4 +1,4 @@
-import { BookMarked, Compass, Sparkles } from 'lucide-react'
+import { BookMarked, Compass, Lock, Sparkles } from 'lucide-react'
 
 export type ActiveTab = 'home' | 'library' | 'story' | 'reader'
 
@@ -9,6 +9,7 @@ interface NavbarProps {
   onNavigateHome: () => void
   onNavigateLibrary: () => void
   onOpenAiSettings: () => void
+  onLockSite: () => void
 }
 
 export function Navbar({
@@ -18,6 +19,7 @@ export function Navbar({
   onNavigateHome,
   onNavigateLibrary,
   onOpenAiSettings,
+  onLockSite,
 }: NavbarProps) {
   return (
     <>
@@ -89,6 +91,15 @@ export function Navbar({
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>{hasAiKey ? 'AI Đã Bật' : 'Chế độ AI'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onLockSite}
+              title="Khóa lại trang"
+              aria-label="Khóa lại trang"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#9a94ad] transition-colors hover:border-[#f0c040]/40 hover:text-[#f0c040]"
+            >
+              <Lock className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>

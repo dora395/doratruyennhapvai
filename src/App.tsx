@@ -4,6 +4,7 @@ import { HomeView } from './components/HomeView'
 import { LaunchModal } from './components/LaunchModal'
 import { LibraryView } from './components/LibraryView'
 import { Navbar, type ActiveTab } from './components/Navbar'
+import { PasswordGate } from './components/PasswordGate'
 import { ReaderView } from './components/ReaderView'
 import { StoryDetailView } from './components/StoryDetailView'
 import { STORIES, getStoryById } from './data/stories'
@@ -46,7 +47,18 @@ function navigateHash(path: string) {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
+const GATE_STORAGE_KEY = 'dora_tnv_unlocked_session'
+
+function readGateUnlocked(): boolean {
+  try {
+    return sessionStorage.getItem(GATE_STORAGE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
 export function App() {
+  const [unlocked, setUnlocked] = useState<boolean>(() => readGateUnlocked())
   const [route, setRoute] = useState<RouteState>(() => parseHash())
   const [sessions, setSessions] = useState<Record<string, SavedSession>>(() => loadSessions())
   const [unlockedEndings, setUnlockedEndings] = useState<Record<string, string[]>>(() =>
@@ -129,6 +141,28 @@ export function App() {
       ? sessions[currentStory.id] ?? createNewSession(currentStory, 'medium', 'interactive')
       : undefined
 
+  const handleUnlockGate = () => {
+    try {
+      sessionStorage.setItem(GATE_STORAGE_KEY, '1')
+    } catch {
+      // ignore storage errors
+    }
+    setUnlocked(true)
+  }
+
+  const handleLockGate = () => {
+    try {
+      sessionStorage.removeItem(GATE_STORAGE_KEY)
+    } catch {
+      // ignore storage errors
+    }
+    setUnlocked(false)
+  }
+
+  if (!unlocked) {
+    return <PasswordGate onUnlock={handleUnlockGate} />
+  }
+
   return (
     <div className="min-h-screen bg-[#0d0c12] text-[#f2efe9]">
       {route.view !== 'reader' && (
@@ -139,6 +173,7 @@ export function App() {
           onNavigateHome={() => navigateHash('/')}
           onNavigateLibrary={() => navigateHash('/tu-truyen')}
           onOpenAiSettings={() => setAiModalOpen(true)}
+          onLockSite={handleLockGate}
         />
       )}
 
