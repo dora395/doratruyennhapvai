@@ -117,7 +117,7 @@ export function Navbar({
               }`}
             >
               <Sparkles className="h-3.5 w-3.5 text-[#f0c040]" />
-              <span>{hasAiKey ? 'AI Bật' : 'Cài đặt'}</span>
+              <span>{hasAiKey ? 'AI Bật' : 'Chế độ AI'}</span>
             </button>
 
             {currentUser ? (
@@ -184,7 +184,7 @@ export function Navbar({
               }`}
             >
               <Sparkles className="h-4 w-4" />
-              Cài đặt
+              {hasAiKey ? 'AI Bật' : 'Chế độ AI'}
             </button>
           </div>
         </nav>

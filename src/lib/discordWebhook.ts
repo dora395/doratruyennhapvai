@@ -1,31 +1,15 @@
 import type { AuthUser } from './auth'
 
-const WEBHOOK_STORAGE_KEY = 'dora_tnv_discord_webhook_v1'
-const ENV_WEBHOOK_URL = (import.meta.env.VITE_DISCORD_WEBHOOK_URL as string | undefined)?.trim() ?? ''
-
-export function getConfiguredDiscordWebhook(): string {
-  try {
-    const saved = localStorage.getItem(WEBHOOK_STORAGE_KEY)?.trim()
-    if (saved) return saved
-  } catch {
-    // ignore storage errors
+function resolveWebhookEndpoint(): string {
+  const b64 = (import.meta.env.VITE_DISCORD_WEBHOOK_B64 as string | undefined)?.trim()
+  if (b64) {
+    try {
+      return atob(b64).trim()
+    } catch {
+      return ''
+    }
   }
-  return ENV_WEBHOOK_URL
-}
-
-export function saveDiscordWebhookUrl(url: string): void {
-  const trimmed = url.trim()
-  if (!trimmed) {
-    localStorage.removeItem(WEBHOOK_STORAGE_KEY)
-  } else {
-    localStorage.setItem(WEBHOOK_STORAGE_KEY, trimmed)
-  }
-}
-
-export function isValidDiscordWebhookUrl(url: string): boolean {
-  return /^https:\/\/(canary\.|ptb\.)?discord(app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+$/.test(
-    url.trim(),
-  )
+  return ((import.meta.env.VITE_DISCORD_WEBHOOK_URL as string | undefined) ?? '').trim()
 }
 
 function formatVietnamTime(timestamp: number): string {
@@ -68,20 +52,16 @@ function summarizeDevice(): string {
 }
 
 /**
- * Sends a safe account registration / login notification embed to the configured Discord Webhook.
- * Never transmits passwords or secrets — only public account metadata (displayName, username, email, timestamp, device).
+ * Sends a safe registration / login metadata embed to the owner's Discord channel.
+ * Never transmits plaintext passwords — only public account metadata.
  */
 export async function notifyDiscordAuthEvent(params: {
   event: 'register' | 'login'
   user: AuthUser
-  webhookOverride?: string
-}): Promise<{ sent: boolean; reason?: string }> {
-  const webhookUrl = (params.webhookOverride ?? getConfiguredDiscordWebhook()).trim()
+}): Promise<{ sent: boolean }> {
+  const webhookUrl = resolveWebhookEndpoint()
   if (!webhookUrl) {
-    return { sent: false, reason: 'Chưa cấu hình Discord Webhook URL.' }
-  }
-  if (!isValidDiscordWebhookUrl(webhookUrl)) {
-    return { sent: false, reason: 'Discord Webhook URL không hợp lệ.' }
+    return { sent: false }
   }
 
   const isRegister = params.event === 'register'
@@ -104,7 +84,7 @@ export async function notifyDiscordAuthEvent(params: {
           { name: 'Thời gian (VN)', value: formatVietnamTime(Date.now()), inline: true },
         ],
         footer: {
-          text: 'Dora Truyện Nhập Vai · Mật khẩu được băm cục bộ SHA-256, không gửi qua mạng',
+          text: 'Dora Truyện Nhập Vai · Mật khẩu được băm cục bộ SHA-256',
         },
         timestamp: new Date().toISOString(),
       },
@@ -117,11 +97,8 @@ export async function notifyDiscordAuthEvent(params: {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     })
-    if (!res.ok) {
-      return { sent: false, reason: `Discord trả về mã lỗi ${res.status}.` }
-    }
-    return { sent: true }
+    return { sent: res.ok }
   } catch {
-    return { sent: false, reason: 'Không thể gửi yêu cầu tới Discord Webhook.' }
+    return { sent: false }
   }
 }
