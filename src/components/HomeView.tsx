@@ -15,6 +15,7 @@ type GenreFilter = 'all' | GenreSlug
 
 const GENRE_FILTERS: Array<{ key: GenreFilter; label: string; dot?: string }> = [
   { key: 'all', label: 'Tất cả' },
+  { key: 'xuyen-khong', label: 'Xuyên Không Làm Giàu', dot: '#b088f0' },
   { key: 'ngon-tinh', label: 'Ngôn Tình', dot: '#e86080' },
   { key: 'hoc-duong', label: 'Học Đường', dot: '#f0c040' },
   { key: 'kinh-di', label: 'Kinh Dị · Sinh Tồn', dot: '#e84050' },
@@ -455,16 +456,16 @@ export function HomeView({
         <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/[0.08] bg-[#14121d]/80 p-6 sm:grid-cols-3">
           <div>
             <div className="text-sm font-bold text-[#f0c040]">
-              {stories.length} truyện, {totalEndings} kết cục
+              {stories.length} truyện, {totalEndings} kết cục (Vui · Ẩn · Buồn)
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#9a94ad]">
-              Từ Ngôn Tình, Học Đường, Kinh Dị Sinh Tồn đến Tu Tiên Kiếm Hiệp, Trinh Thám Phòng Kín và Cung Đấu Cổ Trang.
+              Mỗi bộ dài trọn vẹn 15 chương: từ Xuyên Không Làm Giàu, Ngôn Tình, Học Đường đến Kinh Dị, Tu Tiên, Trinh Thám và Cung Đấu.
             </p>
           </div>
           <div>
-            <div className="text-sm font-bold text-[#f0c040]">Chọn nhanh hoặc tự viết thoại</div>
+            <div className="text-sm font-bold text-[#f0c040]">Chọn sai bị trừ điểm · Rẽ kết cục khác</div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#9a94ad]">
-              Mở truyện trực tiếp không cần đăng nhập, đổi nhịp đọc linh hoạt và tự gõ hành động của riêng bạn.
+              Quyết định nóng vội sẽ trừ trực tiếp vào 3 thanh chỉ số; nếu thanh nào chạm đáy sẽ rẽ ngay sang Kết cục Buồn / Bi kịch riêng!
             </p>
           </div>
           <div>

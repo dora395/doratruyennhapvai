@@ -16,7 +16,7 @@ export const sanBongTinhYeu: StoryDefinition = {
     'Nữ sinh dịu dàng nhưng hay luống cuống yêu thầm Hội trưởng hội học sinh — để rồi một pha nhét nhầm thư tình màu hồng kèm sữa dâu làm đảo lộn cả năm học cuối cấp.',
   readCountDisplay: '2.749',
   estimatedMinutes: 36,
-  totalEndings: 4,
+  totalEndings: 6,
   hook: 'Vũ Hạ yêu thầm Hội trưởng hội học sinh — học bá khối trên với khí chất lạnh lùng êm dịu. Lấy hết can đảm, bạn viết bức thư tình màu hồng kèm hộp sữa dâu định lén nhét vào ngăn bàn anh. Cuống lên vì sợ giám thị, bạn nhét nhầm vào ngăn bàn tên đội trưởng đội bóng rổ lưu manh — kẻ thù không đội trời chung của Hội trưởng. Chiều đó, hắn cầm hộp sữa dâu chặn bạn ở góc hành lang, nụ cười tà mị áp sát: “Gu của nhóc cũng mặn phết nhỉ? Được, ông đây đồng ý làm bạn trai nhóc.”',
   synopsis:
     'Vũ Hạ đã thầm thích Hội trưởng hội học sinh Lục Thiên Minh — chàng học bá khối 12 nổi tiếng điềm đạm, lạnh lùng mà dịu dàng — suốt hơn một năm trời. Lấy hết dũng khí tuổi mười bảy, bạn viết một phong thư màu hồng nhạt kẹp cùng hộp sữa dâu anh hay uống, lén lẻn vào lớp 12A1 giờ ra chơi để đặt vào ngăn bàn. Nào ngờ tiếng bước chân thầy giám thị ngoài hành lang khiến bạn hoảng hốt nhét vội vào ngăn bàn kế bên — bàn của Trần Gia Bách, đội trưởng đội bóng rổ số 10 ngổ ngáo khét tiếng và cũng là kỳ phùng địch thủ của Hội trưởng! Từ góc hành lang rực nắng cho đến mùa giải bóng rổ liên trường nghẹt thở, một cú nhầm lẫn ngớ ngẩn mở ra bí mật năm lớp 10 và bản tình ca thanh xuân rực rỡ nhất.',
@@ -166,13 +166,15 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb2a_cut_ahead',
           text: 'Bỏ mặc hắn cà khịa, phóng nhanh qua cầu thang phụ chạy thẳng tới phòng Hội học sinh để kịp chặn họng trước khi hắn gây chuyện',
           nextNodeId: 'ch3_council_confront',
-          effects: { president: 8, courage: 5 },
+          isPenaltyTrap: true,
+          effects: { president: 8, courage: 4, captain: -14 },
         },
         {
           id: 'sb2a_hide_corner',
           text: 'Thấy có mấy bạn lớp khác bắt đầu rút điện thoại nhìn ngó, bạn vội kéo tay áo hắn nép vào sau cột hành lang năn nỉ nhỏ giọng kẻo thành trò cười toàn trường',
           nextNodeId: 'ch3_confession_rumor',
-          effects: { captain: 7, courage: -3 },
+          isPenaltyTrap: true,
+          effects: { captain: 4, courage: -16 },
         },
       ],
       customReactions: [
@@ -228,7 +230,8 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb2b_check_president',
           text: 'Chợt nhớ ra lịch họp CLB chiều nay của Lục Thiên Minh ở tầng ba, bạn nhanh chóng ký nháy lên tờ khăn giấy rồi vội chạy lên phòng Hội học sinh xem tin đồn đã lan tới đó chưa',
           nextNodeId: 'ch3_council_confront',
-          effects: { president: 7, courage: 1 },
+          isPenaltyTrap: true,
+          effects: { president: 7, courage: 1, captain: -14 },
         },
       ],
       customReactions: [
@@ -278,7 +281,8 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb2c_rush_out',
           text: 'Hoảng sợ Gia Bách sẽ buột miệng nói chuyện bức thư trước mặt crush — vội cúi chào Hội trưởng rồi lao ra ngoài đẩy Gia Bách xuống cầu thang khu A',
           nextNodeId: 'ch3_stairwell_clash',
-          effects: { captain: 6, president: 4, courage: -2 },
+          isPenaltyTrap: true,
+          effects: { captain: 3, president: 2, courage: -16 },
         },
         {
           id: 'sb2c_pretend_errand',
@@ -327,14 +331,15 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb3a_shake_off',
           text: 'Hất mạnh cánh tay Gia Bách khỏi vai mình, ngẩng cao đầu nói rõ ràng trước mặt mọi người: “Em không phải bạn gái anh ấy! Em chỉ tạm làm hậu cần cho đội DRAGONS tuần này thôi!”',
           nextNodeId: 'ch4_first_practice',
-          highlight: true,
-          effects: { courage: 9, president: 6, captain: 3 },
+          isPenaltyTrap: true,
+          effects: { courage: 7, president: 6, captain: -16 },
         },
         {
           id: 'sb3a_pinch_drag',
           text: 'Quá xấu hổ nếu Lục Thiên Minh hỏi sâu thêm về phong thư — bạn cắn răng nhéo mạnh vào sườn Gia Bách một cái rồi lôi tuột hắn xuống sân bóng giải quyết riêng',
           nextNodeId: 'ch4_bandage_moment',
-          effects: { captain: 9, courage: -2 },
+          isPenaltyTrap: true,
+          effects: { captain: 5, courage: -18 },
         },
         {
           id: 'sb3a_calm_both',
@@ -390,7 +395,8 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb3b_question_milk',
           text: 'Đỏ mặt nhưng lấy hết dũng khí hỏi thẳng Lục Thiên Minh vì sao anh nhớ tên mình và chuẩn bị sẵn sữa dâu, bất chấp Gia Bách đang ngồi trố mắt nghe bên cạnh',
           nextNodeId: 'ch4_first_practice',
-          effects: { president: 9, courage: 8 },
+          isPenaltyTrap: true,
+          effects: { president: 9, courage: 6, captain: -14 },
         },
         {
           id: 'sb3b_mediating',
@@ -508,7 +514,8 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb4a_scold_care',
           text: 'Ấn nhẹ thêm một miếng băng nữa để che giấu đôi tai đang đỏ bừng: “Đừng có hỏi chuyện người khác nữa! Tay anh mà nhiễm trùng không ném rổ được thì đừng trách em!”',
           nextNodeId: 'ch5_library_rain',
-          effects: { captain: 8, courage: 6 },
+          isPenaltyTrap: true,
+          effects: { captain: 4, courage: -16 },
         },
       ],
       customReactions: [
@@ -558,7 +565,8 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb4b_keep_boundary',
           text: 'Hít sâu giữ vững nhịp tim: “Em rất cảm ơn anh hôm nay, nhưng tình cảm không phải trò đùa — em vẫn muốn tự tay nói chuyện rõ ràng với Hội trưởng một lần.”',
           nextNodeId: 'ch5_library_rain',
-          effects: { president: 8, courage: 7, captain: 3 },
+          isPenaltyTrap: true,
+          effects: { president: 8, courage: 5, captain: -16 },
         },
         {
           id: 'sb4b_ask_rivalry',
@@ -1257,7 +1265,8 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb11a_tease_challenge',
           text: 'Cố giấu nhịp tim loạn xạ bằng nụ cười tinh nghịch: “Muốn nhận thư mới thì ngày mai phải vô địch cho thật oai phong đã! Em chờ xem cú ném ba điểm đỉnh nhất của đội trưởng!”',
           nextNodeId: 'ch12_final_crisis',
-          effects: { captain: 9, courage: 7 },
+          isPenaltyTrap: true,
+          effects: { captain: 5, courage: -16 },
         },
       ],
       customReactions: [
@@ -1426,7 +1435,8 @@ export const sanBongTinhYeu: StoryDefinition = {
           id: 'sb12_scan_for_president',
           text: 'Băng bó nhanh cổ chân cho Gia Bách rồi chạy vọt ra sát cầu thang đường biên gọi lớn tìm Lục Thiên Minh — chỉ có cái đầu lạnh của số 11 mới phá được thế kèm đôi của trường Bắc Nam lúc này!',
           nextNodeId: 'ch13_buzzer_beater',
-          effects: { president: 9, courage: 3 },
+          isPenaltyTrap: true,
+          effects: { president: 9, courage: 3, captain: -16 },
         },
         {
           id: 'sb12_rally_whole_team',
@@ -1700,4 +1710,56 @@ export const sanBongTinhYeu: StoryDefinition = {
       },
     },
   },
+  statCollapseEndings: [
+    {
+      statKey: 'courage',
+      threshold: 15,
+      chapterTitle: 'Kết cục Buồn · Lời tỏ tình chưa kịp nói',
+      location: 'Sân trường khu B · Chiều lễ bế giảng ngập hoa phượng',
+      paragraphs: [
+        'Hết lần này đến lần khác trốn chạy vì ngại ngùng, né tránh những khoảnh khắc cần thẳng thắn đối diện và giấu kín cảm xúc thật sau những câu nói lấp lửng — sự rụt rè đã dần dựng lên một bức tường vô hình tách Vũ Hạ khỏi cả hai chàng trai rực rỡ nhất năm lớp 12. Tin đồn trên sân trường lắng xuống rất nhanh, kéo theo cả những lần chạm mặt ồn ào mà ấm áp bên hành lang khu B cũng thưa dần rồi biến mất hẳn.',
+        'Trần Gia Bách sau nhiều lần bị bạn lảng tránh cũng thôi không còn đứng chặn góc cầu thang trêu chọc mỗi chiều tan học nữa; hắn chỉ khẽ gật đầu chào từ xa rồi quay lại vùi đầu vào lịch tập luyện căng thẳng cùng đội DRAGONS. Còn Lục Thiên Minh, dù vẫn giữ vẻ ôn hòa lịch thiệp mỗi khi gặp bạn trước cửa thư viện, cũng chưa một lần nhận được tín hiệu đủ rõ ràng để bước qua ranh giới giữa Hội trưởng và cô nữ sinh lớp dưới.',
+        'Ngày bế giảng cuối năm học đến nhanh như một cơn mưa rào đầu hạ. Sân trường rực đỏ hoa phượng và rộn vang tiếng chụp ảnh kỷ yếu của khối 12. Bạn đứng nép sau hàng cột hành lang tầng hai quen thuộc, trong túi áo đồng phục vẫn nằm yên chiếc phong bì màu hồng dán hình mèo nhỏ đã hơi quăn mép vì cầm lên đặt xuống suốt cả học kỳ — bức thư mà cuối cùng bạn chẳng đủ dũng khí để trao tận tay bất kỳ ai.',
+        'Nhìn bóng dáng hai chàng trai khối 12 hòa vào dòng người chuẩn bị bước sang cánh cổng đại học xa xăm, một giọt nước mắt nóng hổi bất giác lăn dài trên gò má bạn. Hóa ra điều tiếc nuối nhất của tuổi mười bảy chưa bao giờ là bị từ chối — mà là đứng trước cơ hội rực rỡ nhất thanh xuân nhưng lại tự tay đánh rơi nó chỉ vì không dám nói ra một lời thật lòng.',
+      ],
+      briefParagraphs: [
+        'Quá nhiều lần trốn chạy, lảng tránh và thiếu dũng khí đối diện cảm xúc thật đã khiến bạn đánh mất cơ hội gần gũi với cả Trần Gia Bách lẫn Lục Thiên Minh.',
+        'Ngày bế giảng khối 12 dưới tán phượng đỏ, bạn đứng lặng lẽ sau cột hành lang tầng hai ôm chiếc phong bì hồng chưa từng gửi đi — ôm trọn nỗi tiếc nuối của một lời tỏ tình tuổi mười bảy mãi mãi chưa kịp cất thành tiếng.',
+      ],
+      ending: {
+        id: 'sbty_sad_missed',
+        code: 'SAD ENDING · 5/6',
+        title: 'Lời Tỏ Tình Chưa Kịp Nói',
+        subtitle: 'Sự rụt rè và trốn chạy khiến tuổi mười bảy khép lại cùng bức thư tình chưa bao giờ được trao đi.',
+        tier: 'sad',
+        summary:
+          'Thiếu can đảm đã khiến bạn lỡ nhịp với cả hai chàng trai trong năm học cuối cùng của họ. Hãy thử dũng cảm nói lên lòng mình ở lượt chơi tiếp theo.',
+      },
+    },
+    {
+      statKey: 'captain',
+      threshold: 15,
+      chapterTitle: 'Kết cục Buồn · Khán đài trống lặng',
+      location: 'Sân bóng rổ trường · Chiều muộn không một tiếng bóng',
+      paragraphs: [
+        'Hết lần này đến lần khác lạnh lùng đẩy Trần Gia Bách ra xa, phủi bỏ sự bảo vệ vụng về của hắn trước đám đông và để những lời nói vô tình chạm đúng vào vết thương tự ti năm lớp 10 — cuối cùng nụ cười ngổ ngáo tưởng chừng không gì dập tắt nổi của chàng đội trưởng số 10 cũng hoàn toàn tắt lịm. Từ bao giờ, không còn tiếng giày thể thao chạy đuổi theo bạn dọc hành lang, cũng chẳng còn ai cố tình pha trò chọc bạn đỏ mặt sau mỗi buổi tập.',
+        'Một buổi chiều nắng nhạt trước thềm vòng loại giải liên trường, bạn tìm thấy chiếc phong bì màu hồng dán hình mèo nhỏ nằm ngay ngắn trong ngăn bàn lớp 11B2 của mình — nguyên vẹn, sạch sẽ, kèm theo một hộp sữa dâu lạnh và mẩu giấy ghi vội bằng nét chữ mạnh mẽ quen thuộc: “Trả lại cho nhóc đúng hẹn. Chuyện hậu cần coi như xong, đừng bận tâm đến tên lưu manh sân bóng này nữa.”',
+        'Ngày đội DRAGONS thi đấu trận quyết định, bạn bước vào nhà thi đấu khi tiếng còi mãn cuộc vừa vang lên. Ánh đèn pha hắt xuống mặt sân gỗ lạnh lẽo; Trần Gia Bách khoác chiếc khăn bông lên đầu, lặng lẽ đi thẳng vào đường hầm phòng thay đồ mà không hề ngoái lên hàng ghế khán đài nơi bạn đang đứng. Trong khoảnh khắc ánh mắt hai người sượt qua nhau rồi quay đi như hai người xa lạ, ngực bạn bỗng thắt lại một cơn đau âm ỉ khó gọi tên.',
+        'Cả nhà thi đấu dần vãn người, để lại khoảng khán đài trống lặng và mùi sàn gỗ buồn bã dưới ánh hoàng hôn sắp tắt. Bạn siết chặt hộp sữa dâu đã hết lạnh trong lòng bàn tay, bỗng nhận ra sự ồn ào rực rỡ mà mình từng xua đuổi ngày nào hóa ra mới là thanh âm ấm áp nhất của tuổi thanh xuân — chỉ tiếc rằng khi hiểu ra, số 10 đã chẳng còn đứng đó chờ bạn nữa rồi.',
+      ],
+      briefParagraphs: [
+        'Những lần lạnh lùng đẩy Trần Gia Bách ra xa và vô tình làm tổn thương lòng tự tôn của hắn đã khiến chàng đội trưởng số 10 lặng lẽ trả lại phong thư màu hồng rồi rút khỏi cuộc sống của bạn.',
+        'Ngồi một mình trên khán đài trống lặng sau tiếng còi mãn cuộc, nhìn bóng lưng số 10 đi thẳng vào đường hầm như người xa lạ, bạn mới đau nhói nhận ra mình đã đánh mất ánh nắng rực rỡ nhất thanh xuân.',
+      ],
+      ending: {
+        id: 'sbty_sad_estranged',
+        code: 'SAD ENDING · 6/6',
+        title: 'Khán Đài Trống Lặng',
+        subtitle: 'Khoảng cách và tổn thương tích tụ khiến Trần Gia Bách lặng lẽ quay lưng rời khỏi thế giới của bạn.',
+        tier: 'sad',
+        summary:
+          'Sự lạnh nhạt kéo dài đã làm cạn kiệt tình cảm của đội trưởng số 10. Hãy thử thấu hiểu và đứng về phía Gia Bách ở lượt chơi lại để giữ trọn thanh âm rực rỡ trên sân bóng.',
+      },
+    },
+  ],
 }

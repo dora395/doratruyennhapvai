@@ -16,7 +16,7 @@ export const hopDongHonNhan: StoryDefinition = {
     'Thư ký riêng thẳng tính, sắc sảo của CEO Mặc Cảnh Thâm — mang ký ức kiếp trước quay về đúng chiều ký bản hợp đồng hôn nhân định mệnh.',
   readCountDisplay: '9.788',
   estimatedMinutes: 38,
-  totalEndings: 4,
+  totalEndings: 6,
   hook: 'Kiếp trước, bạn tự viết thêm điều khoản số bảy: “Anh không được yêu tôi.” Rồi chính bạn phá luật trước, nhận đơn ly hôn đúng hạn và mất mẹ một tuần sau. Mở mắt quay về đúng chiều ký giấy, anh lại hỏi: “Còn nếu em phá trước thì sao?”',
   synopsis:
     'Diệp Vân Thư, 25 tuổi, thư ký riêng thẳng tính và sắc sảo của CEO tập đoàn Mặc thị Mặc Cảnh Thâm — đẹp trai, lạnh như tủ đá, miệng độc nhưng chưa từng nợ lương ai. Kiếp trước, vì cần gấp tiền mổ tim cho mẹ, cô ký hợp đồng hôn nhân hai năm để anh giữ cổ phần theo di chúc ông nội, tự tay viết thêm “Điều khoản số bảy: anh không được yêu tôi.” Nhưng cuối cùng chính cô lại rung động trước. Đúng ngày hợp đồng hết hạn, anh đặt đơn ly hôn lên bàn không lời giải thích; một tuần sau mẹ cô mất vì biến chứng sau ca mổ. Sống lại đúng buổi chiều ký hợp đồng, cánh cửa phòng làm việc chợt bật mở — bà nội anh bước vào, tay cầm đúng tập hồ sơ bệnh án của mẹ cô.',
@@ -235,7 +235,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c2b_business',
           text: 'Giữ nguyên ranh giới chuyên nghiệp, mở tập bệnh án ra chỉ vào tên bác sĩ Trịnh Khải để hỏi về thế lực của chú út Mặc Minh',
           nextNodeId: 'ch3_study_secret',
-          effects: { composure: 5, truth: 7, affection: -1 },
+          isPenaltyTrap: true,
+          effects: { composure: 4, truth: 6, affection: -14 },
         },
         {
           id: 'c2b_deal',
@@ -295,7 +296,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c2c_solo',
           text: 'Giấu lại quân bài trọng sinh, chỉ đáp mình nhạy cảm với những lời giúp đỡ miễn phí, rồi bàn chuyện dọn vào sống chung để che mắt gia tộc',
           nextNodeId: 'ch3_penthouse_rules',
-          effects: { composure: 5, truth: 4, affection: 0 },
+          isPenaltyTrap: true,
+          effects: { composure: 4, truth: 3, affection: -14 },
         },
         {
           id: 'c2c_ask_divorce',
@@ -354,7 +356,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c3p_early',
           text: 'Cảm ơn ngắn gọn rồi chủ động đề nghị sáng mai mình sẽ đến Bệnh viện Tim mạch sớm hơn một tiếng để tự kiểm tra bệnh án gốc của mẹ trước',
           nextNodeId: 'ch4_ward_ambush',
-          effects: { composure: 5, truth: 6, affection: 0 },
+          isPenaltyTrap: true,
+          effects: { composure: -14, truth: 5, affection: -14 },
         },
         {
           id: 'c3p_bai',
@@ -413,7 +416,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c3s_watch',
           text: 'Nhìn sâu vào mắt anh, khẽ hỏi: “Ba năm trước người đưa tôi vào phòng y tế và giữ chiếc đồng hồ này lại… là anh sao, Mặc Cảnh Thâm?”',
           nextNodeId: 'ch4_hospital_clash',
-          effects: { affection: 8, truth: 3, composure: -1 },
+          isPenaltyTrap: true,
+          effects: { affection: 6, truth: 2, composure: -16 },
         },
         {
           id: 'c3s_plan',
@@ -472,7 +476,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c4h_counter_bai',
           text: 'Khoác tay Mặc Cảnh Thâm trước mặt Bạch Nhược Hy, mỉm cười sắc lạnh đáp trả cô ta rồi tuyên bố xe cấp cứu chuyên dụng của viện Quốc tế đang chờ sẵn dưới sảnh',
           nextNodeId: 'ch5_rain_drive',
-          effects: { affection: 7, composure: 1, truth: 2 },
+          isPenaltyTrap: true,
+          effects: { affection: 5, composure: -16, truth: 0 },
         },
         {
           id: 'c4h_quiet_evidence',
@@ -531,7 +536,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c4w_call_mo',
           text: 'Bật loa ngoài gọi trực tiếp cho Mặc Cảnh Thâm để mẹ yên tâm và để anh nghe rõ cái tên Bạch Nhược Hy cùng mã thuốc KA-04 ngay tại hiện trường',
           nextNodeId: 'ch5_rain_drive',
-          effects: { affection: 7, truth: 5, composure: 0 },
+          isPenaltyTrap: true,
+          effects: { affection: 5, truth: 2, composure: -16 },
         },
         {
           id: 'c4w_calm_mom',
@@ -655,7 +661,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c6s_trap',
           text: 'Ở lại đại sảnh cạnh Cảnh Thâm khi trời đổ mưa bão làm tắc đường xuống núi, buộc cả hai phải nghỉ lại dãy phòng Tây đầy cạm bẫy của biệt thự cổ',
           nextNodeId: 'ch7_manor_trap',
-          effects: { affection: 6, composure: 1, truth: 3 },
+          isPenaltyTrap: true,
+          effects: { affection: 4, composure: -16, truth: 2 },
         },
       ],
       customReactions: [
@@ -708,7 +715,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c6d_manor',
           text: 'Mưa bão bất ngờ làm ngập con dốc xuống núi; bạn đồng ý cùng Cảnh Thâm ở lại dãy phòng Tây đêm nay để xem Bạch Nhược Hy định giở trò gì',
           nextNodeId: 'ch7_manor_trap',
-          effects: { affection: 7, composure: 1, truth: 3 },
+          isPenaltyTrap: true,
+          effects: { affection: 4, composure: -16, truth: 2 },
         },
         {
           id: 'c6d_garden',
@@ -773,7 +781,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c6w_manor',
           text: 'Cơn mưa bão ập xuống khiến bạn và Cảnh Thâm phải ở lại nhà chính qua đêm — đối mặt với đòn trả đũa hèn hạ của Bạch Nhược Hy trong dãy phòng Tây',
           nextNodeId: 'ch7_manor_trap',
-          effects: { affection: 6, composure: 1, truth: 3 },
+          isPenaltyTrap: true,
+          effects: { affection: 4, composure: -16, truth: 2 },
         },
       ],
       customReactions: [
@@ -826,7 +835,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c7g_close',
           text: 'Vẫn đứng yên trong vòng áo khoác của anh thêm vài giây để lắng nhịp tim đang run rẩy, khẽ nhắc anh về mối nguy Bạch Nhược Hy sắp tung lên báo',
           nextNodeId: 'ch8_storm_penthouse',
-          effects: { affection: 8, truth: 4, composure: -1 },
+          isPenaltyTrap: true,
+          effects: { affection: 6, truth: 2, composure: -18 },
         },
         {
           id: 'c7g_trap_back',
@@ -885,7 +895,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c7t_bargain',
           text: 'Thẳng thắn đề nghị bà nội hỗ trợ quyền truy cập kho dữ liệu kiểm toán nội bộ của Mặc thị — đổi lại, bạn cam kết sẽ không để Bạch Nhược Hy đụng được vào một sợi tóc của tập đoàn',
           nextNodeId: 'ch8_storm_audit',
-          effects: { truth: 8, composure: 5, affection: 0 },
+          isPenaltyTrap: true,
+          effects: { truth: 7, composure: 4, affection: -16 },
         },
         {
           id: 'c7t_honest',
@@ -996,8 +1007,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c8p_lean',
           text: 'Không rút tay về, nhìn thẳng vào mắt anh và khẽ hỏi: “Mặc Cảnh Thâm, Điều khoản số bảy năm ấy… bây giờ với anh còn có ý nghĩa gì nữa không?”',
           nextNodeId: 'ch9_media_scandal',
-          highlight: true,
-          effects: { affection: 8, truth: 3, composure: -2 },
+          isPenaltyTrap: true,
+          effects: { affection: 6, truth: 2, composure: -18 },
         },
         {
           id: 'c8p_focus',
@@ -1061,8 +1072,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c8a_touch',
           text: 'Chạm nhẹ vào xấp giấy nhớ cũ, mỉm cười thật dịu dàng với anh: “Vậy từ nay về sau, bất kể là thương trường hay giông bão, chúng ta cùng đánh trận”',
           nextNodeId: 'ch9_media_scandal',
-          highlight: true,
-          effects: { affection: 8, truth: 3, composure: -1 },
+          isPenaltyTrap: true,
+          effects: { affection: 6, truth: 2, composure: -18 },
         },
         {
           id: 'c8a_pharmacy',
@@ -1127,7 +1138,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c9_pharmacy',
           text: 'Để Cảnh Thâm kìm chân hội đồng quản trị, còn bạn âm thầm phối hợp với cộng sự của giáo sư Lâm đột nhập kho lưu trữ dược Bệnh viện Tim mạch lấy mẫu thuốc KA-04 trước khi bị tiêu hủy',
           nextNodeId: 'ch10_pharmacy_heist',
-          effects: { truth: 9, composure: 4, affection: 0 },
+          isPenaltyTrap: true,
+          effects: { truth: 8, composure: -14, affection: -16 },
         },
       ],
       customReactions: [
@@ -1252,7 +1264,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c10b_security',
           text: 'Gọi điện cho giáo sư Lâm kiểm tra toàn bộ quy trình bảo quản thuốc trước ca mổ của mẹ, thắt chặt vòng vây không cho Mặc Minh bất cứ kẽ hở nào',
           nextNodeId: 'ch11_rain_vow',
-          effects: { composure: 5, truth: 5, affection: 0 },
+          isPenaltyTrap: true,
+          effects: { composure: 4, truth: 5, affection: -18 },
         },
       ],
       customReactions: [
@@ -1311,7 +1324,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c10h_lockdown',
           text: 'Lập tức dùng vật chứng vừa thu được đề nghị thanh tra y tế bố trí người mai phục sẵn tại Bệnh viện Quốc tế đề phòng nội gián ra tay trước giờ mổ sáng mai',
           nextNodeId: 'ch11_balcony_truth',
-          effects: { composure: 5, truth: 7, affection: 0 },
+          isPenaltyTrap: true,
+          effects: { composure: 4, truth: 6, affection: -18 },
         },
       ],
       customReactions: [
@@ -1357,8 +1371,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c11b_embrace',
           text: 'Bước thẳng tới nắm lấy vạt áo anh, ngước đôi mắt đỏ hoe dặn từng chữ: “Kiếp này cấm anh tự quyết định thay tôi nữa! Có bão thì hai đứa cùng nhau gánh”',
           nextNodeId: 'ch12_hospital_crisis',
-          highlight: true,
-          effects: { affection: 8, truth: 5, composure: -1 },
+          isPenaltyTrap: true,
+          effects: { affection: 6, truth: 4, composure: -18 },
         },
         {
           id: 'c11b_steel',
@@ -1429,7 +1443,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c11v_hug',
           text: 'Vòng tay ôm chặt lấy eo anh giữa gió đêm, khẽ thì thầm rằng từ giây phút này, anh không còn phải cô độc đối đầu với cả thế giới nữa',
           nextNodeId: 'ch12_hospital_crisis',
-          effects: { affection: 8, truth: 3, composure: -1 },
+          isPenaltyTrap: true,
+          effects: { affection: 6, truth: 3, composure: -18 },
         },
       ],
       customReactions: [
@@ -1475,8 +1490,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c12_tribunal',
           text: 'Nắm chặt bản báo cáo vật chứng cùng lời khai nóng hổi của kẻ nội gián, yêu cầu đưa thẳng vụ việc ra Phiên điều trần Thanh tra Kinh tế ngay chiều nay để khóa chết đường thoát của Mặc Minh và Trịnh Khải',
           nextNodeId: 'ch13_tribunal_verdict',
-          highlight: true,
-          effects: { truth: 7, composure: 5, affection: 0 },
+          isPenaltyTrap: true,
+          effects: { truth: 6, composure: 4, affection: -18 },
         },
         {
           id: 'c12_clan',
@@ -1606,7 +1621,8 @@ export const hopDongHonNhan: StoryDefinition = {
           id: 'c13c_wait',
           text: 'Cúi chào lễ phép bà nội, nói rằng lúc này điều bạn muốn nhất là chăm sóc mẹ thật khỏe mạnh suốt một tháng hồi phục rồi mới tự tay đặt dấu chấm cho bản hợp đồng cũ',
           nextNodeId: 'ch14_final_choice',
-          effects: { composure: 4, truth: 4, affection: 1 },
+          isPenaltyTrap: true,
+          effects: { composure: 3, truth: 3, affection: -18 },
         },
       ],
       customReactions: [
@@ -1809,4 +1825,56 @@ export const hopDongHonNhan: StoryDefinition = {
       },
     },
   },
+  statCollapseEndings: [
+    {
+      statKey: 'composure',
+      threshold: 15,
+      chapterTitle: 'Kết cục Buồn · Gục ngã trước hào môn',
+      location: 'Hành lang Bệnh viện Tim mạch · Đêm mưa lạnh buốt',
+      paragraphs: [
+        'Sự mất bình tĩnh nối tiếp những nước cờ vội vàng đã đẩy bạn rơi đúng vào kịch bản mà chú út Mặc Minh và Bạch Nhược Hy dày công giăng sẵn. Chỉ trong một buổi sáng, hàng loạt ảnh cắt ghép từ những khoảnh khắc bạn sơ hở bị tung ngập mặt báo tài chính, kéo cổ phiếu Mặc thị lao dốc và buộc hội đồng quản trị đóng băng toàn bộ quỹ dự phòng mà Mặc Cảnh Thâm đang nắm giữ.',
+        'Khi bà nội Mặc triệu tập cuộc họp khẩn giữa đêm, bản lĩnh từng là vũ khí sắc bén nhất của nữ thư ký hạng A đã hoàn toàn sụp đổ dưới sức ép nghẹt thở của chốn hào môn. Bạn không kịp bảo vệ hồ sơ chuyển viện độc lập cho mẹ; bác sĩ Trịnh Khải lập tức vin vào lý do “bệnh nhân không đủ điều kiện chuyển tuyến khẩn” để giữ mẹ bạn lại khoa cũ, còn Mặc Cảnh Thâm bị cô lập trong cuộc chiến cổ phần dữ dội đến mức không thể rời khỏi phòng họp.',
+        'Mưa tháng Mười một lại đập dữ dội vào khung kính hành lang bệnh viện lạnh ngắt mùi thuốc sát trùng. Bạn ngồi co ro trên băng ghế inox, hai bàn tay run bần bật nắm chặt tờ thông báo chấm dứt hợp đồng lao động lẫn văn bản vô hiệu hóa bản hợp đồng hôn nhân vừa được luật sư nhà họ Mặc gửi tới. Từ phòng hồi sức cấp cứu phía cuối hành lang, đèn báo đỏ vẫn chớp tắt chậm rãi như nhịp đếm ngược của cơn ác mộng kiếp trước đang quay lại từng chút một.',
+        'Trong khoảnh khắc nước mắt nóng hổi rơi nhòe xuống dòng chữ “Điều khoản số bảy” trên bản sao nhàu nát, bạn cay đắng nhận ra: được sống lại một đời không phải tấm vé đảm bảo chiến thắng. Giữa chốn hào môn ăn thịt người không nhả xương này, chỉ cần đánh mất sự tỉnh táo và bản lĩnh của chính mình, ván cờ dù biết trước đáp án vẫn sẽ vỡ tan trong gang tấc.',
+      ],
+      briefParagraphs: [
+        'Liên tiếp đánh mất bình tĩnh khiến bạn rơi trọn vào bẫy truyền thông và thủ tục y tế của phe Mặc Minh – Bạch Nhược Hy. Bản hợp đồng bị vô hiệu hóa, cổ phiếu Mặc thị chao đảo còn mẹ bạn bị kẹt lại khoa cũ trong nguy hiểm.',
+        'Ngồi cô độc giữa hành lang bệnh viện lạnh buốt mùi thuốc sát trùng, bạn bật khóc nhận ra: sống lại một đời mà đánh mất bản lĩnh tỉnh táo thì vẫn sẽ gục ngã trước sóng gió hào môn.',
+      ],
+      ending: {
+        id: 'hdhn_sad_broken',
+        code: 'SAD ENDING · 5/6',
+        title: 'Gục Ngã Trước Hào Môn',
+        subtitle: 'Bản lĩnh cạn kiệt khiến bạn đánh mất thế chủ động trước âm mưu tàn khốc của gia tộc họ Mặc.',
+        tier: 'sad',
+        summary:
+          'Những quyết định cảm tính và sơ hở liên tiếp đã khiến bạn kiệt sức trước áp lực hào môn. Hãy giữ vững cái đầu lạnh và bản lĩnh ở lần chơi lại để lật ngược thế cờ.',
+      },
+    },
+    {
+      statKey: 'affection',
+      threshold: 15,
+      chapterTitle: 'Kết cục Buồn · Đơn ly hôn lặp lại',
+      location: 'Phòng Chủ tịch tầng 38 · Chiều mưa xám bạc',
+      paragraphs: [
+        'Suốt chặng đường sống chung dưới một mái nhà, vết thương kiếp trước khiến bạn hết lần này đến lần khác dựng tường băng lạnh lùng, đẩy mọi sự quan tâm vụng về của Mặc Cảnh Thâm ra xa và xem anh đơn thuần như một đối tác giao dịch cần đề phòng. Từng mảnh tin tưởng mỏng manh cuối cùng cũng rạn vỡ khi anh đứng trước áp lực hội đồng quản trị mà người vợ trên danh nghĩa lại hoàn toàn đứng ngoài nhìn anh chống chọi.',
+        'Buổi chiều mưa nặng hạt hệt như ngày ký hợp đồng đầu tiên, không khí trong phòng Chủ tịch tầng ba mươi tám lạnh lẽo hơn cả tuyết đầu đông. Mặc Cảnh Thâm đứng sau bàn gỗ óc chó, sắc mặt nhợt nhạt sau nhiều đêm mất ngủ, lặng lẽ đẩy qua mặt bàn hai thứ: một tập hồ sơ xác nhận ca phẫu thuật của mẹ bạn tại Bệnh viện Quốc tế đã được anh âm thầm thanh toán trọn gói bằng tài sản cá nhân — và một tờ đơn ly hôn đã ký sẵn tên anh ở góc dưới.',
+        '“Ca mổ của bác gái có giáo sư Lâm bảo đảm, sẽ không ai trong nhà họ Mặc đụng được vào bà nữa,” giọng anh bình thản đến mức nghe như vỡ vụn ở từng âm cuối. “Em thắng rồi, thư ký Diệp. Tôi không phá Điều khoản số bảy, cũng không bao giờ ràng buộc em vào vũng bùn của nhà họ Mặc nữa.” Anh xoay người nhìn ra khung kính mù mưa, để lại hộp kính đựng chiếc đồng hồ cũ ngày 14/11 đã phủ một lớp bụi mờ trên kệ sách mà bạn chưa bao giờ kịp hiểu hết ý nghĩa.',
+        'Khi cánh cửa gỗ lim khép lại sau lưng bạn, tờ đơn ly hôn lạnh ngắt trên tay bỗng nặng trĩu như đúng ngày định mệnh của kiếp trước. Mẹ bạn bình an, nhưng trái tim bạn lại trống hoác một khoảng không không gì lấp đầy nổi — hai con người từng mang chung vết thương, cuối cùng vẫn lạc mất nhau chỉ vì chẳng ai dám hạ phòng bị trước một bước.',
+      ],
+      briefParagraphs: [
+        'Quá nhiều lần giữ khoảng cách lạnh lùng và khước từ sự chân thành của Mặc Cảnh Thâm khiến niềm tin giữa hai người hoàn toàn đóng băng. Một chiều mưa tầng 38, anh lặng lẽ trao lại giấy xác nhận đã lo trọn ca mổ cho mẹ bạn — cùng tờ đơn ly hôn đã ký sẵn.',
+        'Lịch sử kiếp trước lặp lại trong lặng lẽ đau đớn: không ai phá Điều khoản số bảy, nhưng hai trái tim chưa từng kịp hiểu nhau đã mãi mãi bước qua đời nhau.',
+      ],
+      ending: {
+        id: 'hdhn_sad_divorce',
+        code: 'SAD ENDING · 6/6',
+        title: 'Đơn Ly Hôn Lặp Lại',
+        subtitle: 'Tường băng phòng bị quá dày khiến bạn và Mặc Cảnh Thâm một lần nữa kết thúc bằng tờ đơn ly hôn.',
+        tier: 'sad',
+        summary:
+          'Sự lạnh lùng và nghi kỵ kéo dài đã làm cạn kiệt tâm ý của Mặc Cảnh Thâm. Hãy thử mở lòng và sát cánh cùng anh ở lượt chơi tiếp theo để chạm tới sự thật đằng sau kiếp trước.',
+      },
+    },
+  ],
 }

@@ -16,7 +16,7 @@ export const hauCungPhongVan: StoryDefinition = {
     'Thứ nữ phủ Tể tướng từng chết oan trong lãnh cung giá lạnh, sống lại đúng đêm tuyển tú đầu tiên với trí nhớ sắc bén về mọi âm mưu chốn tử cấm thành.',
   readCountDisplay: '7.340',
   estimatedMinutes: 38,
-  totalEndings: 4,
+  totalEndings: 6,
   hook: 'Kiếp trước, một chén trà an thần của Quý phi đẩy bạn vào lãnh cung suốt năm năm, gia tộc họ Thẩm bị tru di trong một đêm tuyết đỏ. Mở mắt trở lại đúng đêm tuyển tú trước điện Càn Thanh, Hoàng đế Tiêu Huyền Dạ ném cho bạn nhành hoa đào: “Thẩm thị, trẫm nghe nói nàng biết nhìn thấu lòng người?”',
   synopsis:
     'Thẩm Chiêu Nghi, 20 tuổi, thứ nữ phủ Tể tướng vốn hiền lành tin người. Kiếp trước, bước vào hậu cung với tấm lòng trong sáng, cô bị Liễu Quý phi gài bẫy hạ độc Hoàng hậu rồi đày vào lãnh cung; trước khi nhắm mắt còn nghe tin cả phủ Tể tướng bị khép tội mưu phản trong một đêm tuyết đỏ. Sống lại đúng đêm tuyển tú năm Cảnh Hòa thứ ba, dưới ánh đèn lồng đỏ rực trước điện Càn Thanh, Liễu Quý phi đang mỉm cười trao cho bạn chính chén trà hương đào năm xưa — còn vị Hoàng đế trẻ tuổi đa nghi Tiêu Huyền Dạ lại đang trầm mặc quan sát từng cử chỉ nhỏ nhất của bạn từ sau rèm châu.',
@@ -187,7 +187,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p2a_calm_withdraw',
           text: 'Thu lại vẻ sắc bén, tâu rằng đêm tuyển tú cốt ở hòa khí, xin chỉ phạt Xuân Đào ra Giặt Y Cục lao dịch để sớm hoàn thành đại lễ diện thánh',
           nextNodeId: 'ch3_maid_purge',
-          effects: { scheme: 5, influence: 4 },
+          isPenaltyTrap: true,
+          effects: { scheme: -16, favor: -8 },
         },
       ],
       customReactions: [
@@ -245,7 +246,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p2b_send_flower',
           text: 'Nhờ nội giám kính cẩn chuyển lại nhành hoa đào Hoàng đế ban cho đặt vào bình ngọc mang theo, cố ý để tin đồn Thánh thượng ưu ái lan nhẹ khắp hậu cung',
           nextNodeId: 'ch3_maid_purge',
-          effects: { favor: 6, scheme: 4 },
+          isPenaltyTrap: true,
+          effects: { favor: -14, scheme: -12 },
         },
       ],
       customReactions: [
@@ -296,7 +298,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p2c_inspect_gift',
           text: 'Cung kính nhận bộ trà cụ bạch ngọc ngự ban, cố ý để đại nội tổng quản hộ tống mình về tận cửa Thanh Lan Cung nhằm thị uy với đám nô tài hai lòng',
           nextNodeId: 'ch3_maid_purge',
-          effects: { scheme: 6, influence: 4 },
+          isPenaltyTrap: true,
+          effects: { favor: -14, influence: -8 },
         },
       ],
       customReactions: [
@@ -337,13 +340,14 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p3a_expose_hoa',
           text: 'Tự tay cầm kéo rạch thẳng đường chỉ gối trước mặt mọi người, lôi ra gói bột bọc giấy dầu có dấu ấn riêng của nhà thuốc Trường Xuân Cung rồi áp giải Hoa Cô Cô lên Nội Vụ Phủ',
           nextNodeId: 'ch4_go_match',
-          highlight: true,
-          effects: { scheme: 6, influence: 6 },
+          isPenaltyTrap: true,
+          effects: { scheme: -18, influence: 4 },
         },
         {
           id: 'p3a_keep_spy',
           text: 'Mượn cớ tha tội để giữ Hoa Cô Cô ở lại nhưng giáng xuống làm tạp dịch ngoài sân, phong Thanh Trúc làm đại cung nữ cận thân và cố tình tuồn tin giả qua miệng Hoa Cô Cô',
           nextNodeId: 'ch4_ink_counsel',
+          highlight: true,
           effects: { scheme: 8, influence: 4 },
         },
         {
@@ -408,7 +412,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p3b_promote_openly',
           text: 'Sáng hôm sau bất ngờ thăng Thanh Trúc làm đại cung nữ quản việc trà nước, đồng thời dùng chứng cứ thuốc lạ ép Hoa Cô Cô phải đổi phe hoặc chịu tội',
           nextNodeId: 'ch4_go_match',
-          effects: { influence: 8, favor: 3 },
+          isPenaltyTrap: true,
+          effects: { scheme: -18, favor: -6 },
         },
       ],
       customReactions: [
@@ -462,7 +467,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p4a_humble_tea',
           text: 'Đặt quân cờ xuống một nước hòa hoãn rồi cúi đầu dâng chén trà ấm: “Phận nữ nhi không dám bàn triều chính, chỉ mong Ngự Thư Phòng bớt đi vài phần lạnh lẽo lúc canh khuya”',
           nextNodeId: 'ch5_phoenix_garden',
-          effects: { favor: 7, influence: 6 },
+          isPenaltyTrap: true,
+          effects: { favor: -16, scheme: -8 },
         },
       ],
       customReactions: [
@@ -520,7 +526,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p4b_stay_cautious',
           text: 'Quỳ xuống nhận lỗi thất lễ rồi nhắc nhẹ rằng Hoàng hậu nương nương ở Phượng Nghi Cung xưa nay am hiểu việc tề gia, cầu xin ngày mai được qua vấn an học hỏi quy củ',
           nextNodeId: 'ch5_phoenix_garden',
-          effects: { influence: 7, scheme: 5 },
+          isPenaltyTrap: true,
+          effects: { favor: -16, influence: 4 },
         },
       ],
       customReactions: [
@@ -622,13 +629,14 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p6a_bring_culprit',
           text: 'Ra hiệu cho Thanh Trúc áp giải tên tiểu thái giám đột nhập đêm qua cùng chính con rối gỗ đào thật bị tịch thu ra đối chất, dồn Liễu Quý phi vào chân tường',
           nextNodeId: 'ch7_father_letter',
-          highlight: true,
-          effects: { scheme: 7, favor: 5, influence: 3 },
+          isPenaltyTrap: true,
+          effects: { favor: -15, scheme: -10 },
         },
         {
           id: 'p6a_forgive_gracefully',
           text: 'Chủ động quỳ xuống xin Thái hậu bỏ qua sự nhầm lẫn của Quý phi để giữ hòa khí hội thưởng hoa — thu trọn hảo cảm của Thái hậu trong khi vẫn để Hoàng đế ghi hận Liễu thị',
           nextNodeId: 'ch7_granary_trail',
+          highlight: true,
           effects: { influence: 8, favor: 5 },
         },
         {
@@ -686,7 +694,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p6b_trace_wood',
           text: 'Chậm rãi chỉ ra thớ gỗ đào đỏ trên con rối là loại gỗ tiến cống từ phương Bắc, vốn chỉ có trong kho phủ ngoại thích — gieo nghi ngờ thẳng tới Trấn Quốc Công',
           nextNodeId: 'ch7_granary_trail',
-          effects: { scheme: 8, favor: 4 },
+          isPenaltyTrap: true,
+          effects: { scheme: -18, favor: -8 },
         },
       ],
       customReactions: [
@@ -896,7 +905,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p8a_pour_ginger',
           text: 'Lặng lẽ rút bầu rượu lạnh khỏi tay ngài thay bằng chén trà gừng ấm: “Bệ hạ chưa cần tin lời nói đêm nay — hãy chờ xem tiệc Trung thu sắp tới, ai là người thực sự đứng về phía Đại Cảnh”',
           nextNodeId: 'ch9_midautumn_banquet',
-          effects: { scheme: 6, influence: 5, favor: 5 },
+          isPenaltyTrap: true,
+          effects: { favor: -18, scheme: 4 },
         },
       ],
       customReactions: [
@@ -1008,7 +1018,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p9_bait_duke',
           text: 'Bình tĩnh nhìn thẳng Trấn Quốc Công mỉm cười lạnh lẽo: “Quý phi mới ho một ngụm mà Quốc Công đã vội đòi phong tỏa phủ Tể tướng — e rằng kịch bản này viết sẵn từ trước rồi chăng?”',
           nextNodeId: 'ch10_seal_reversal',
-          effects: { scheme: 7, favor: 6 },
+          isPenaltyTrap: true,
+          effects: { scheme: -20, favor: -14 },
         },
       ],
       customReactions: [
@@ -1174,7 +1185,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p11a_take_draft',
           text: 'Giữ chặt cả cuốn sổ mật lẫn bản nháp mật thư giả mạo nét chữ cha mình trong ngực áo, đích thân dẫn ám vệ vượt tường sau chạy thẳng về phía kinh thành báo động',
           nextNodeId: 'ch12_red_snow',
-          effects: { influence: 7, favor: 5 },
+          isPenaltyTrap: true,
+          effects: { scheme: -18, favor: -10 },
         },
       ],
       customReactions: [
@@ -1219,7 +1231,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p11b_emperor_decree',
           text: 'Bình thản giơ cao ngọc bội long văn ra lệnh bắt ngược Mã Kiệt tội cản trở mật chỉ Hoàng đế, đánh cược vào nỗi sợ uy quyền thiên tử của đám đội trưởng Cấm vệ',
           nextNodeId: 'ch12_red_snow',
-          effects: { favor: 8, scheme: 5 },
+          isPenaltyTrap: true,
+          effects: { scheme: -18, favor: -14 },
         },
         {
           id: 'p11b_feint_ambush',
@@ -1270,7 +1283,8 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p11c_public_alarm',
           text: 'Châm lửa đốt chiếc đèn lồng báo cháy treo ngoài hiên Lầu Tụ Hiền, hô hoán đánh thức cả khu phố và đội tuần tra Ngũ Thành Binh Mã Ti khiến sát thủ không dám lộ diện diệt khẩu',
           nextNodeId: 'ch12_red_snow',
-          effects: { influence: 8, favor: 4 },
+          isPenaltyTrap: true,
+          effects: { scheme: -18, favor: -12 },
         },
         {
           id: 'p11c_emperor_signal',
@@ -1317,13 +1331,14 @@ export const hauCungPhongVan: StoryDefinition = {
           id: 'p12_charge_hall',
           text: 'Dùng lệnh bài phượng hoàng cùng Tống Hoàng hậu mở mật đạo Phượng Nghi Cung, bất chấp cung quy hậu cung không được lên triều, đích thân ôm sổ mật và dẫn nhân chứng xông thẳng lên điện Kim Loan!',
           nextNodeId: 'ch13_golden_hall_charge',
-          highlight: true,
-          effects: { scheme: 7, influence: 6 },
+          isPenaltyTrap: true,
+          effects: { favor: -16, scheme: 6, influence: 6 },
         },
         {
           id: 'p12_pincer_emperor',
           text: 'Sai ám vệ mang mật tín kèm ấn ngọc long văn báo trước cho Tiêu Huyền Dạ bố trí Long Vệ bao vây ngoài điện, cố tình để Trấn Quốc Công đắc ý đọc xong thư giả rồi mới đồng loạt phản công!',
           nextNodeId: 'ch13_emperor_pincer',
+          highlight: true,
           effects: { favor: 8, scheme: 7 },
         },
         {
@@ -1541,7 +1556,7 @@ export const hauCungPhongVan: StoryDefinition = {
       choices: [],
       ending: {
         id: 'hcpv_empress',
-        code: 'TRUE ENDING · 1/4',
+        code: 'TRUE ENDING · 1/6',
         title: 'Mẫu Nghi Thiên Hạ',
         subtitle: 'Trí tuệ, nhân tâm và thánh sủng viên mãn trên đỉnh cao hậu cung.',
         tier: 'true',
@@ -1568,7 +1583,7 @@ export const hauCungPhongVan: StoryDefinition = {
       choices: [],
       ending: {
         id: 'hcpv_sovereign',
-        code: 'SECRET POWER ENDING · 2/4',
+        code: 'SECRET POWER ENDING · 2/6',
         title: 'Phượng Hoàng Lâm Triều',
         subtitle: 'Phá vỡ mọi giới hạn của chốn thâm cung để trực tiếp viết lại lịch sử.',
         tier: 'secret',
@@ -1595,7 +1610,7 @@ export const hauCungPhongVan: StoryDefinition = {
       choices: [],
       ending: {
         id: 'hcpv_love',
-        code: 'ROMANTIC ENDING · 3/4',
+        code: 'ROMANTIC ENDING · 3/6',
         title: 'Nhất Sinh Nhất Thế',
         subtitle: 'Biến trái tim vị hoàng đế đa nghi nhất trở thành bến đỗ duy nhất của đời mình.',
         tier: 'good',
@@ -1622,7 +1637,7 @@ export const hauCungPhongVan: StoryDefinition = {
       choices: [],
       ending: {
         id: 'hcpv_freedom',
-        code: 'FREEDOM ENDING · 4/4',
+        code: 'FREEDOM ENDING · 4/6',
         title: 'Thoát Khỏi Lồng Son',
         subtitle: 'Trả xong ân oán kiếp trước, mở cánh bay về phía bầu trời tự do.',
         tier: 'good',
@@ -1631,4 +1646,56 @@ export const hauCungPhongVan: StoryDefinition = {
       },
     },
   },
+  statCollapseEndings: [
+    {
+      statKey: 'favor',
+      threshold: 15,
+      chapterTitle: 'Thánh sủng cạn kiệt · Trở lại lãnh cung tuyết lạnh',
+      location: 'Lãnh cung góc Bắc Tử Cấm Thành · Đêm đông tuyết phủ',
+      paragraphs: [
+        'Tờ thánh chỉ viền vàng trải dài giữa sân đá Thanh Lan Cung lạnh lẽo như lưỡi dao băng cắt đứt mọi hy vọng kiếp này. “Thẩm thị kiêu căng thất nghi, ăn nói hồ đồ trước ngự tiền, làm tổn hại hòa khí lục cung — tước bỏ phong hiệu Chiêu Nghi, giáng làm Thứ nhân, đày vào lãnh cung sám hối, không có chiếu chỉ suốt đời không được bước ra nửa bước!” Giọng thái giám truyền chỉ vang lên khô khốc giữa tiếng gió bấc rít qua mái ngói.',
+        'Bạn ngẩng đầu nhìn về phía hành lang xa xăm nơi bóng áo bào huyền sắc của Tiêu Huyền Dạ chưa từng một lần xuất hiện tiễn bước. Sự đa nghi vốn sâu như biển của bậc đế vương sau nhiều lần thất vọng vì những bước đi nóng vội và lời đáp lạnh nhạt của bạn nay đã hoàn toàn đóng băng thành chán ghét. Mất đi tấm lá chắn duy nhất mang tên Thánh sủng trong Tử Cấm Thành, bạn lập tức trở thành con mồi không chút phòng vệ trước nanh vuốt của Trường Xuân Cung.',
+        'Cánh cửa gỗ mục nát của căn lãnh cung quen thuộc trong ác mộng kiếp trước lại một lần nữa khép sầm trước mắt bạn, khóa chặt bằng chiếc khóa đồng rỉ sét. Tuyết đầu mùa lặng lẽ rơi phủ trắng khoảng sân đầy cỏ dại; đôi bàn tay bạn lại bắt đầu tím tái bên chậu than ẩm ướt toàn khói cay, còn Thanh Trúc đã bị điều đi Giặt Y Cục không còn cơ hội gửi tin ra ngoài.',
+        'Vào một đêm đông gió hú dữ dội hai tháng sau, tiếng trống báo án khẩn từ phía cửa thành vọng vào bức tường cao lạnh giá, kèm lời thì thầm đầy đắc ý của đám cung nữ gác cửa rằng phủ Tể tướng họ Thẩm đã bị khép tội mưu phản. Ngồi tựa lưng vào bức tường ẩm mốc nghe tuyết rơi ngoài hiên, bạn khẽ khép mắt nuốt nghẹn giọt lệ nóng — ông trời đã ban cho một kiếp trọng sinh, nhưng chỉ vì đánh mất lòng tin của đế vương mà mọi bi kịch lại quay về đúng vết xe đổ cũ.',
+      ],
+      briefParagraphs: [
+        'Liên tiếp phạm kỵ húy và đánh mất niềm tin nơi vị hoàng đế đa nghi Tiêu Huyền Dạ khiến tia Thánh sủng cuối cùng vụt tắt. Một đạo thánh chỉ lạnh lùng tước bỏ phong hiệu và đày thẳng bạn trở lại lãnh cung.',
+        'Không còn lá chắn đế vương lẫn đường liên lạc ra ngoài, bạn chỉ biết bất lực nghe tin phủ Tể tướng suy sụp giữa đêm tuyết trắng xóa — lặp lại trọn vẹn bi kịch kiếp trước.',
+      ],
+      ending: {
+        id: 'hcpv_sad_coldpalace',
+        code: 'SAD ENDING · 5/6',
+        title: 'Trở Lại Lãnh Cung Tuyết Lạnh',
+        subtitle: 'Mất đi tấm khiên Thánh sủng giữa Tử Cấm Thành, bi kịch năm năm lãnh cung kiếp trước lại tái diễn.',
+        tier: 'sad',
+        summary:
+          'Thánh sủng tụt xuống ngưỡng nguy hiểm khiến Hoàng đế hoàn toàn quay lưng, đẩy bạn trở lại lãnh cung giá lạnh trước khi kịp bảo vệ gia tộc.',
+      },
+    },
+    {
+      statKey: 'scheme',
+      threshold: 15,
+      chapterTitle: 'Lộ bài quá sớm · Rơi vào bẫy Liễu Quý phi',
+      location: 'Trường Xuân Cung & Đại Lao Nội Vụ Phủ · Đêm mưa lạnh',
+      paragraphs: [
+        '“Thẩm muội muội à, ta cứ tưởng con gái phủ Tể tướng thông minh tuyệt đỉnh thế nào — hóa ra cũng chỉ là con chim non vừa có chút lông cánh đã vội vỗ cánh khoe mẽ!” Tiếng cười trong trẻo mà độc địa của Liễu Quý phi vang lên bên ngoài song gỗ hẹp của phòng giam Nội Vụ Phủ. Trên mái tóc mây của ả, cây trâm bộ diêu chín đuôi lấp lánh dưới ánh đuốc như chín chiếc đuôi hồ ly đang ngoe nguẩy đắc thắng.',
+        'Vì quá nhiều nước cờ nóng vội để lộ sơ hở, khinh địch hoặc khiêu khích trực diện trước khi nắm chắc cuốn sổ mật quân lương trong tay, bạn đã tạo cơ hội hoàn hảo để Liễu Quý phi cùng Trấn Quốc Công Liễu Hoằng liên thủ tung cú đánh chí mạng trước một bước. Ngay trong đêm, cấm vệ bị mua chuộc bất ngờ lục soát Thanh Lan Cung “tìm ra” cả gói độc dược lẫn bản mật thư giả mạo nét chữ phụ thân bạn, cắt đứt sạch đường lui khiến ngay cả Tống Hoàng hậu cũng không thể kịp ứng cứu.',
+        '“Bệ hạ vốn dĩ ghét nhất kẻ hậu cung kết bè kéo cánh can dự triều chính,” Liễu Quý phi thong thả vuốt lại ống tay áo gấm đỏ thẫm, ghé sát song cửa thì thầm bằng giọng ngọt ngào rợn người. “Ngày mai thôi, phụ thân muội sẽ bị áp giải ra pháp trường vì tội thông địch, còn muội cứ ở đây uống nốt chén trà đào hoa mà đêm tuyển tú muội từng từ chối đi nhé.”',
+        'Chiếc chén sứ trắng mỏng như vỏ trứng tỏa hương đào ngọt lịm được cung nữ đặt xuống nền đá lạnh buốt trước mặt bạn. Nhìn cánh hoa đào héo úa chìm dần xuống đáy chén trong ánh nến leo lét, bạn cay đắng nhận ra quy luật tàn khốc nhất của chốn thâm cung: trọng sinh cho bạn ký ức, nhưng chỉ có mưu lược kín kẽ mới giữ nổi mạng sống qua đêm giông bão.',
+      ],
+      briefParagraphs: [
+        'Hàng loạt nước cờ vội vàng để lộ sơ hở khiến bạn rơi trọn vào chiếc lưới liên hoàn do Liễu Quý phi và Trấn Quốc Công giăng sẵn trước khi kịp thu thập sổ mật quân lương.',
+        'Tang chứng giả mạo xuất hiện đồng loạt tại Thanh Lan Cung và phủ Tể tướng; giữa ánh cười đắc thắng của Liễu Quý phi nơi đại lao, chén trà đào hoa độc năm xưa một lần nữa đặt trước mặt bạn.',
+      ],
+      ending: {
+        id: 'hcpv_sad_framed',
+        code: 'DARK ENDING · 6/6',
+        title: 'Rơi Vào Bẫy Liễu Quý Phi',
+        subtitle: 'Kẻ để lộ bài quá sớm trên bàn cờ thâm cung sẽ trở thành con mồi đầu tiên bị nuốt chửng.',
+        tier: 'dark',
+        summary:
+          'Mưu lược suy giảm nghiêm trọng vì những bước đi nóng vội khiến Liễu Quý phi và phe ngoại thích dễ dàng gài bẫy hạ gục cả bạn lẫn phủ Tể tướng.',
+      },
+    },
+  ],
 }

@@ -2,33 +2,24 @@
 
 Web đọc truyện tương tác tiếng Việt lấy cảm hứng từ [Truyện Nhập Vai](https://truyennhapvai.com/), thiết kế nền tối sang trọng (Obsidian & Gold), phông chữ đọc sách Literata sắc nét, chơi trực tiếp ngay không cần đăng nhập.
 
-## 7 Truyện tương tác (28 kết cục)
+## 10 Truyện tương tác 15 chương (60 kết cục Vui · Ẩn · Buồn)
 
-1. **Hợp Đồng Hôn Nhân** (*Ngôn Tình · Trọng Sinh · Đô Thị*) — Nhập vai **Diệp Vân Thư** quay lại đúng chiều ký bản hợp đồng hôn nhân hai năm với CEO Mặc Cảnh Thâm. **4 kết cục**.
-2. **Lọ Lem Học Đường** (*Học Đường · Xuyên Sách*) — Nhập vai **Trịnh Bảo Ngân** con gái cô bếp trưởng trường quý tộc Vân Sơn, lật kèo màn vu oan chiếc đồng hồ nửa tỷ cùng cậu ấm Kiều Nam Phong. **4 kết cục**.
-3. **Sân Bóng Tình Yêu** (*Học Đường · Thanh Xuân*) — Nhập vai **Vũ Hạ** lỡ nhét nhầm thư tình màu hồng kèm sữa dâu từ Hội trưởng học bá sang bàn tên đội trưởng bóng rổ lưu manh số 10. **4 kết cục**.
-4. **Rừng Thiêng Nước Độc** (*Kinh Dị · Sinh Tồn · Linh Dị*) — Nhập vai **Hà My** cùng cựu lính biên phòng Hứa Kiên giải mã bí ẩn 7 chiếc bóng giữa rừng nguyên sinh cấm địa. **4 kết cục**.
-5. **Kiếm Đạo Độc Tôn** (*Tu Tiên · Kiếm Hiệp*) — Nhập vai **Lâm Thanh Phong** đánh thức tàn hồn Thanh Liên Kiếm Tôn trong thanh thiết kiếm gỉ để phá giải phong ấn và rửa oan trước toàn tông môn. **4 kết cục**.
-6. **Án Mạng Đêm Mưa Phố Cổ** (*Trinh Thám · Phá Án*) — Nhập vai **Trần Minh Khuê** phá giải án mạng phòng kín giữa đêm bão lớn tại biệt thự Pháp cổ Hà Nội. **4 kết cục**.
-7. **Hậu Cung Phong Vân** (*Cung Đấu · Cổ Trang*) — Nhập vai **Thẩm Chiêu Nghi** trọng sinh đêm tuyển tú, đấu trí cùng Liễu Quý phi và Hoàng đế đa nghi Tiêu Huyền Dạ. **4 kết cục**.
+### Xuyên Không Làm Giàu
+1. **Quán Trà Sữa Đầu Tiên Của Kinh Thành** — Nhập vai **Hạ Nguyên** khởi nghiệp từ 5 lượng bạc xây đế chế trà sữa trân châu cổ trang. **6 kết cục**.
+2. **Nữ Đông Chủ Thương Cảng Hội An** — Nhập vai **Trần Ngọc Diệu** chèo lái thương hội tơ lụa & gốm Việt giữa thương cảng Faifo thế kỷ 17. **6 kết cục**.
+3. **Ác Nữ Cầu Sinh Lục** — Nhập vai **Tống Thanh Ca** bỏ kịch bản ghen tuông, tự gây dựng đế chế mỹ phẩm thảo dược từ trang viên hoang vu. **6 kết cục**.
 
-## Tính năng chính
+### Ngôn Tình · Học Đường · Kinh Dị · Tu Tiên · Trinh Thám · Cung Đấu
+4. **Hợp Đồng Hôn Nhân** (*Ngôn Tình · Trọng Sinh*) — **Diệp Vân Thư** · **6 kết cục**.
+5. **Lọ Lem Học Đường** (*Học Đường · Xuyên Sách*) — **Trịnh Bảo Ngân** · **6 kết cục**.
+6. **Sân Bóng Tình Yêu** (*Học Đường · Thanh Xuân*) — **Vũ Hạ** · **6 kết cục**.
+7. **Rừng Thiêng Nước Độc** (*Kinh Dị · Sinh Tồn*) — **Hà My** · **6 kết cục**.
+8. **Kiếm Đạo Độc Tôn** (*Tu Tiên · Kiếm Hiệp*) — **Lâm Thanh Phong** · **6 kết cục**.
+9. **Án Mạng Đêm Mưa Phố Cổ** (*Trinh Thám · Phá Án*) — **Trần Minh Khuê** · **6 kết cục**.
+10. **Hậu Cung Phong Vân** (*Cung Đấu · Cổ Trang*) — **Thẩm Chiêu Nghi** · **6 kết cục**.
 
-- **Hero 5 truyện đề cử mở rộng tương tác** + bộ lọc 6 thể loại.
-- **2 nhịp đọc:** `Vừa phải · Chi tiết` và `Ngắn gọn · Nhịp nhanh`.
-- **Chọn nhánh hoặc tự viết:** 3–4 lựa chọn phân nhánh có điều kiện chỉ số + khung tự gõ hành động/lời thoại (tối đa 500 ký tự).
-- **Chế độ AI Gemini tùy chọn:** Chơi trọn vẹn 28 kết cục offline, hoặc gắn Google Gemini API Key cá nhân ngay trên trình duyệt để AI viết tiếp diễn biến vô hạn.
-- **Tủ truyện & Xuất truyện:** Tự lưu tiến độ và bộ sưu tập kết cục trên `localStorage`, hỗ trợ lùi bước và tải bản truyện `.txt`.
+## Cơ chế chơi nổi bật
 
-## Phát triển cục bộ
-
-```bash
-bun install
-bun run dev
-```
-
-Build bản production:
-
-```bash
-bun run build
-```
+- **Chọn sai bị trừ điểm trên 3 thanh chỉ số:** Quyết định nóng vội, tham lam hoặc chủ quan sẽ trừ trực tiếp `-12` đến `-25` điểm, hiện cảnh báo đỏ khi thanh chỉ số xuống `≤ 25` và lập tức rẽ sang **Kết cục Buồn / Bi kịch riêng** nếu tụt xuống `≤ 15`.
+- **15 chương dài/lượt chơi:** Hỗ trợ 2 nhịp đọc (`Vừa phải · Chi tiết` và `Ngắn gọn · Nhịp nhanh`), khung tự gõ thoại 500 ký tự, lùi bước để sửa sai và xuất bản truyện `.txt`.
+- **Chế độ AI Gemini tùy chọn:** Hỗ trợ gắn API Key cá nhân để viết diễn biến vô hạn.

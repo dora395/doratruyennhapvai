@@ -1,12 +1,17 @@
 import type {
+  EndingInfo,
   PlayMode,
   ReadingStyle,
   SavedSession,
+  StatCollapseEnding,
   StoryChoice,
   StoryDefinition,
   StoryNode,
   TranscriptEntry,
 } from '../types/story'
+
+export const STAT_DANGER_THRESHOLD = 25
+export const DEFAULT_COLLAPSE_THRESHOLD = 15
 
 export function createInitialStats(story: StoryDefinition): Record<string, number> {
   const stats: Record<string, number> = {}
@@ -31,6 +36,57 @@ export function applyStatDeltas(
     }
   }
   return next
+}
+
+export function hasNegativeDelta(deltas?: Record<string, number>): boolean {
+  if (!deltas) return false
+  return Object.values(deltas).some((v) => typeof v === 'number' && v < 0)
+}
+
+/**
+ * Checks if any of the 3 stat bars dropped below its collapse threshold (default <= 15)
+ * after a wrong/risky decision, triggering an immediate bespoke Sad/Bad Ending!
+ */
+export function checkStatCollapse(
+  story: StoryDefinition,
+  stats: Record<string, number>,
+  deltas?: Record<string, number>,
+): { collapse: StatCollapseEnding; statLabel: string } | null {
+  if (!story.statCollapseEndings || story.statCollapseEndings.length === 0) return null
+  if (!hasNegativeDelta(deltas)) return null
+
+  // Prioritize stats that actually decreased on this turn
+  for (const collapse of story.statCollapseEndings) {
+    const delta = deltas?.[collapse.statKey] ?? 0
+    const threshold = collapse.threshold ?? DEFAULT_COLLAPSE_THRESHOLD
+    const currentValue = stats[collapse.statKey] ?? 100
+    if (delta < 0 && currentValue <= threshold) {
+      const def = story.stats.find((s) => s.key === collapse.statKey)
+      return {
+        collapse,
+        statLabel: def?.label ?? collapse.statKey,
+      }
+    }
+  }
+  return null
+}
+
+/**
+ * Returns every distinct ending in a story (both normal ending nodes and stat-collapse sad endings)
+ */
+export function getAllStoryEndings(story: StoryDefinition): EndingInfo[] {
+  const map = new Map<string, EndingInfo>()
+  for (const node of Object.values(story.nodes)) {
+    if (node.ending) {
+      map.set(node.ending.id, node.ending)
+    }
+  }
+  for (const collapse of story.statCollapseEndings ?? []) {
+    if (!map.has(collapse.ending.id)) {
+      map.set(collapse.ending.id, collapse.ending)
+    }
+  }
+  return Array.from(map.values())
 }
 
 export function isChoiceUnlocked(choice: StoryChoice, stats: Record<string, number>): boolean {
@@ -117,7 +173,6 @@ export function resolveCustomActionOffline(
     }
   }
 
-  // Fallback: match against unlocked choices or defaultCustomTargetNodeId
   const unlockedChoices = currentNode.choices.filter((c) => isChoiceUnlocked(c, stats))
   const fallbackTargetId =
     currentNode.defaultCustomTargetNodeId ??

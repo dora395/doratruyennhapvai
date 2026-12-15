@@ -1,8 +1,10 @@
 import {
+  AlertTriangle,
   ArrowLeft,
   BarChart3,
   Download,
   Edit3,
+  HeartCrack,
   Loader2,
   Lock,
   RotateCcw,
@@ -15,14 +17,19 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { generateGeminiContinuation } from '../lib/gemini'
 import {
+  STAT_DANGER_THRESHOLD,
   applyStatDeltas,
+  checkStatCollapse,
   createNewSession,
   exportSessionToText,
+  getAllStoryEndings,
   getNodeParagraphs,
+  hasNegativeDelta,
   isChoiceUnlocked,
   resolveCustomActionOffline,
 } from '../lib/storyEngine'
 import type {
+  EndingInfo,
   FontSize,
   ReaderSettings,
   SavedSession,
@@ -52,6 +59,48 @@ const FONT_SIZE_CLASS: Record<FontSize, string> = {
   lg: 'text-[19px]',
 }
 
+function getEndingVisual(tier: EndingInfo['tier']) {
+  switch (tier) {
+    case 'true':
+      return {
+        border: 'border-[#f0c040]/45',
+        bg: 'from-[#201b29] to-[#12101a]',
+        shadow: 'shadow-[0_20px_50px_rgba(240,192,64,0.16)]',
+        badgeBg: 'bg-[#f0c040]/18 text-[#f7d56a]',
+        moodLabel: 'Kết cục Viên mãn · Chân chính',
+        isSad: false,
+      }
+    case 'secret':
+      return {
+        border: 'border-[#b088f0]/45',
+        bg: 'from-[#1d172c] to-[#12101a]',
+        shadow: 'shadow-[0_20px_50px_rgba(176,136,240,0.16)]',
+        badgeBg: 'bg-[#b088f0]/18 text-[#d4b8ff]',
+        moodLabel: 'Kết cục Ẩn · Đặc biệt',
+        isSad: false,
+      }
+    case 'sad':
+    case 'dark':
+      return {
+        border: 'border-[#e84050]/45',
+        bg: 'from-[#24131a] to-[#120e14]',
+        shadow: 'shadow-[0_20px_50px_rgba(232,64,80,0.18)]',
+        badgeBg: 'bg-[#e84050]/20 text-[#ff8a96]',
+        moodLabel: tier === 'sad' ? 'Sad Ending · Kết cục Buồn' : 'Bad Ending · Bi kịch',
+        isSad: true,
+      }
+    default:
+      return {
+        border: 'border-[#40d888]/35',
+        bg: 'from-[#14201c] to-[#111218]',
+        shadow: 'shadow-[0_20px_50px_rgba(64,216,136,0.14)]',
+        badgeBg: 'bg-[#40d888]/18 text-[#7beeb0]',
+        moodLabel: 'Happy Ending · Kết cục Vui',
+        isSad: false,
+      }
+  }
+}
+
 export function ReaderView({
   story,
   otherStory,
@@ -70,12 +119,19 @@ export function ReaderView({
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [isGenerating, setIsGenerating] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [recentStatDeltas, setRecentStatDeltas] = useState<Record<string, number>>({})
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   const currentNode = story.nodes[session.currentNodeId] ?? story.nodes[story.startNodeId]
   const lastTurn = session.transcript[session.transcript.length - 1]
   const isAiMode = session.mode === 'gemini-ai'
+  const allEndingsCount = Math.max(story.totalEndings, getAllStoryEndings(story).length)
+
+  // Check if any stat is currently in the red danger zone
+  const dangerStats = story.stats.filter(
+    (s) => (session.stats[s.key] ?? s.initial) <= STAT_DANGER_THRESHOLD,
+  )
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -87,9 +143,17 @@ export function ReaderView({
     }
   }, [composerOpen])
 
+  useEffect(() => {
+    if (Object.keys(recentStatDeltas).length === 0) return
+    const timer = window.setTimeout(() => setRecentStatDeltas({}), 2600)
+    return () => window.clearTimeout(timer)
+  }, [recentStatDeltas])
+
   const commitAiTurn = async (actionText: string, isCustom: boolean) => {
     if (!settings.geminiApiKey) {
-      setErrorMsg('Chưa có Gemini API Key. Hãy nhập Key trong mục Chế độ AI hoặc chuyển về chế độ Tương tác phân nhánh.')
+      setErrorMsg(
+        'Chưa có Gemini API Key. Hãy nhập Key trong mục Chế độ AI hoặc chuyển về chế độ Tương tác phân nhánh.',
+      )
       return
     }
     setErrorMsg(null)
@@ -109,6 +173,7 @@ export function ReaderView({
       })
 
       const nextStats = applyStatDeltas(story, session.stats, result.statDeltas)
+      setRecentStatDeltas(result.statDeltas)
       const nextChapter = (lastTurn?.chapter ?? 1) + 1
       const entry: TranscriptEntry = {
         id: `turn-${session.transcript.length + 1}-${Date.now()}`,
@@ -120,6 +185,7 @@ export function ReaderView({
         isCustomInput: isCustom,
         paragraphs: result.paragraphs,
         statDeltas: result.statDeltas,
+        hadPenalty: hasNegativeDelta(result.statDeltas),
         isAiGenerated: true,
       }
 
@@ -137,28 +203,72 @@ export function ReaderView({
     }
   }
 
-  const handleSelectChoice = (choice: StoryChoice) => {
-    if (!isChoiceUnlocked(choice, session.stats)) return
-    setErrorMsg(null)
+  const applyOfflineTransition = (params: {
+    nextNodeId: string
+    playerChoiceText: string
+    isCustomInput?: boolean
+    customReaction?: string
+    effects?: Record<string, number>
+  }) => {
+    const nextNode = story.nodes[params.nextNodeId]
+    if (!nextNode) return
 
-    if (isAiMode) {
-      void commitAiTurn(choice.text, false)
+    const nextStats = applyStatDeltas(story, session.stats, params.effects)
+    setRecentStatDeltas(params.effects ?? {})
+    const hadPenalty = hasNegativeDelta(params.effects)
+
+    // Check if a wrong choice caused any of the 3 stat bars to collapse into a Sad/Bad Ending!
+    const collapseHit = !nextNode.ending
+      ? checkStatCollapse(story, nextStats, params.effects)
+      : null
+
+    if (collapseHit) {
+      const { collapse, statLabel } = collapseHit
+      const collapseEntry: TranscriptEntry = {
+        id: `turn-${session.transcript.length + 1}-${Date.now()}`,
+        turn: session.transcript.length + 1,
+        chapter: (lastTurn?.chapter ?? 1) + 1,
+        chapterTitle: collapse.chapterTitle,
+        location: collapse.location,
+        playerChoiceText: params.playerChoiceText,
+        isCustomInput: params.isCustomInput,
+        customReaction: params.customReaction,
+        paragraphs:
+          session.style === 'brief' && collapse.briefParagraphs.length > 0
+            ? collapse.briefParagraphs
+            : collapse.paragraphs,
+        statDeltas: params.effects,
+        hadPenalty: true,
+        triggeredByCollapse: true,
+        collapsedStatLabel: statLabel,
+        nodeId: session.currentNodeId,
+        ending: collapse.ending,
+      }
+
+      onUnlockEnding(story.id, collapse.ending.id)
+      onUpdateSession({
+        ...session,
+        stats: nextStats,
+        transcript: [...session.transcript, collapseEntry],
+        updatedAt: Date.now(),
+        isCompleted: true,
+        endingId: collapse.ending.id,
+      })
       return
     }
 
-    const nextNode = story.nodes[choice.nextNodeId]
-    if (!nextNode) return
-
-    const nextStats = applyStatDeltas(story, session.stats, choice.effects)
     const entry: TranscriptEntry = {
       id: `turn-${session.transcript.length + 1}-${Date.now()}`,
       turn: session.transcript.length + 1,
       chapter: nextNode.chapter,
       chapterTitle: nextNode.chapterTitle,
       location: nextNode.location,
-      playerChoiceText: choice.text,
+      playerChoiceText: params.playerChoiceText,
+      isCustomInput: params.isCustomInput,
+      customReaction: params.customReaction,
       paragraphs: getNodeParagraphs(nextNode, session.style),
-      statDeltas: choice.effects,
+      statDeltas: params.effects,
+      hadPenalty,
       nodeId: nextNode.id,
       ending: nextNode.ending,
     }
@@ -176,6 +286,22 @@ export function ReaderView({
       updatedAt: Date.now(),
       isCompleted,
       endingId: nextNode.ending?.id,
+    })
+  }
+
+  const handleSelectChoice = (choice: StoryChoice) => {
+    if (!isChoiceUnlocked(choice, session.stats)) return
+    setErrorMsg(null)
+
+    if (isAiMode) {
+      void commitAiTurn(choice.text, false)
+      return
+    }
+
+    applyOfflineTransition({
+      nextNodeId: choice.nextNodeId,
+      playerChoiceText: choice.text,
+      effects: choice.effects,
     })
   }
 
@@ -195,38 +321,16 @@ export function ReaderView({
       trimmed,
       session.stats,
     )
-    const nextStats = applyStatDeltas(story, session.stats, effects)
-    const entry: TranscriptEntry = {
-      id: `turn-${session.transcript.length + 1}-${Date.now()}`,
-      turn: session.transcript.length + 1,
-      chapter: nextNode.chapter,
-      chapterTitle: nextNode.chapterTitle,
-      location: nextNode.location,
-      playerChoiceText: trimmed,
-      isCustomInput: true,
-      customReaction: reactionParagraph,
-      paragraphs: getNodeParagraphs(nextNode, session.style),
-      statDeltas: effects,
-      nodeId: nextNode.id,
-      ending: nextNode.ending,
-    }
-
-    const isCompleted = Boolean(nextNode.ending)
-    if (nextNode.ending) {
-      onUnlockEnding(story.id, nextNode.ending.id)
-    }
 
     setCustomText('')
     setComposerOpen(false)
 
-    onUpdateSession({
-      ...session,
-      currentNodeId: nextNode.id,
-      stats: nextStats,
-      transcript: [...session.transcript, entry],
-      updatedAt: Date.now(),
-      isCompleted,
-      endingId: nextNode.ending?.id,
+    applyOfflineTransition({
+      nextNodeId: nextNode.id,
+      playerChoiceText: trimmed,
+      isCustomInput: true,
+      customReaction: reactionParagraph,
+      effects,
     })
   }
 
@@ -235,7 +339,6 @@ export function ReaderView({
     const trimmedTranscript = session.transcript.slice(0, -1)
     const previousEntry = trimmedTranscript[trimmedTranscript.length - 1]
 
-    // Recompute stats cleanly from initial + remaining transcript deltas
     let recomputed = story.stats.reduce<Record<string, number>>((acc, s) => {
       acc[s.key] = s.initial
       return acc
@@ -244,6 +347,7 @@ export function ReaderView({
       recomputed = applyStatDeltas(story, recomputed, entry.statDeltas)
     }
 
+    setRecentStatDeltas({})
     onUpdateSession({
       ...session,
       currentNodeId: previousEntry.nodeId ?? story.startNodeId,
@@ -257,6 +361,7 @@ export function ReaderView({
 
   const handleRestart = () => {
     const fresh = createNewSession(story, session.style, session.mode)
+    setRecentStatDeltas({})
     onUpdateSession(fresh)
     setSettingsOpen(false)
     setErrorMsg(null)
@@ -265,9 +370,8 @@ export function ReaderView({
 
   const handleToggleStyle = () => {
     const nextStyle = session.style === 'medium' ? 'brief' : 'medium'
-    // Re-render offline transcript paragraphs in the newly selected pacing
     const updatedTranscript = session.transcript.map((entry) => {
-      if (entry.isAiGenerated || !entry.nodeId) return entry
+      if (entry.isAiGenerated || entry.triggeredByCollapse || !entry.nodeId) return entry
       const node = story.nodes[entry.nodeId]
       if (!node) return entry
       return { ...entry, paragraphs: getNodeParagraphs(node, nextStyle) }
@@ -292,9 +396,11 @@ export function ReaderView({
     setSettingsOpen(false)
   }
 
+  const endingVisual = lastTurn?.ending ? getEndingVisual(lastTurn.ending.tier) : null
+
   return (
     <div className="min-h-screen bg-[#0d0c12] pb-20">
-      {/* Sticky top reader bar matching truyennhapvai.com */}
+      {/* Sticky top reader bar */}
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0d0c12]/92 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -333,13 +439,17 @@ export function ReaderView({
               }
               title="Bật/tắt chỉ số nhân vật"
               className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                settings.showStatsHud
-                  ? 'border-[#f0c040]/40 bg-[#f0c040]/12 text-[#f7d56a]'
-                  : 'border-white/[0.08] bg-white/[0.03] text-[#9a94ad] hover:text-white'
+                dangerStats.length > 0
+                  ? 'border-[#e84050]/60 bg-[#e84050]/15 text-[#ff8a96]'
+                  : settings.showStatsHud
+                    ? 'border-[#f0c040]/40 bg-[#f0c040]/12 text-[#f7d56a]'
+                    : 'border-white/[0.08] bg-white/[0.03] text-[#9a94ad] hover:text-white'
               }`}
             >
               <BarChart3 className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Chỉ số</span>
+              <span className="hidden sm:inline">
+                {dangerStats.length > 0 ? 'Nguy hiểm!' : 'Chỉ số'}
+              </span>
             </button>
 
             {session.transcript.length > 1 && (
@@ -437,24 +547,56 @@ export function ReaderView({
           </div>
         </div>
 
-        {/* Collapsible Protagonist Stats HUD */}
+        {/* Collapsible 3-Stat HUD with live negative penalty flash & low-stat danger indicator */}
         {settings.showStatsHud && (
-          <div className="border-t border-white/[0.06] bg-[#110f19]/90">
-            <div className="mx-auto grid max-w-3xl grid-cols-3 gap-3 px-4 py-2">
+          <div className="border-t border-white/[0.06] bg-[#110f19]/95">
+            <div className="mx-auto grid max-w-3xl grid-cols-3 gap-3 px-4 py-2.5">
               {story.stats.map((stat) => {
                 const value = session.stats[stat.key] ?? stat.initial
+                const delta = recentStatDeltas[stat.key] ?? 0
+                const isDanger = value <= STAT_DANGER_THRESHOLD
+                const barColor = isDanger ? '#e84050' : stat.color
+
                 return (
-                  <div key={stat.key} className="min-w-0">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="truncate text-[#9a94ad]">{stat.label}</span>
-                      <span className="font-bold text-[#f5f1e8]">{value}</span>
+                  <div
+                    key={stat.key}
+                    className={`min-w-0 rounded-lg px-1.5 py-0.5 transition-colors ${
+                      delta < 0
+                        ? 'bg-red-500/15 ring-1 ring-red-500/45'
+                        : isDanger
+                          ? 'bg-red-500/10 ring-1 ring-red-500/30'
+                          : ''
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 text-[11px]">
+                      <span
+                        className={`truncate font-medium ${
+                          isDanger ? 'text-[#ff8a96]' : 'text-[#9a94ad]'
+                        }`}
+                      >
+                        {stat.label}
+                      </span>
+                      <span className="flex items-center gap-1 font-bold">
+                        {delta !== 0 && (
+                          <span
+                            className={`text-[10px] font-extrabold ${
+                              delta < 0 ? 'text-[#ff6b7a]' : 'text-[#6ee7a8]'
+                            }`}
+                          >
+                            {delta > 0 ? `+${delta}` : delta}
+                          </span>
+                        )}
+                        <span className={isDanger ? 'text-[#ff6b7a]' : 'text-[#f5f1e8]'}>
+                          {value}
+                        </span>
+                      </span>
                     </div>
                     <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{
-                          width: `${Math.max(4, Math.min(100, value))}%`,
-                          backgroundColor: stat.color,
+                          width: `${Math.max(3, Math.min(100, value))}%`,
+                          backgroundColor: barColor,
                         }}
                       />
                     </div>
@@ -462,13 +604,18 @@ export function ReaderView({
                 )
               })}
             </div>
+            {dangerStats.length > 0 && !session.isCompleted && (
+              <div className="border-t border-red-500/20 bg-red-500/10 px-4 py-1 text-center text-[11px] font-medium text-[#ff99a4]">
+                Cảnh báo: {dangerStats.map((s) => s.label).join(', ')} xuống thấp (≤ {STAT_DANGER_THRESHOLD}) — chọn sai thêm lần nữa có thể dẫn tới Kết cục Buồn!
+              </div>
+            )}
           </div>
         )}
       </header>
 
       {/* Main distraction-free vertical reading column */}
       <main className="mx-auto max-w-[680px] px-4 pt-6 sm:px-6">
-        {/* Story opening card matching truyennhapvai.com */}
+        {/* Story opening card */}
         <div className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#14121d] p-4">
           <img
             src={story.coverImage}
@@ -478,7 +625,9 @@ export function ReaderView({
           <div className="min-w-0">
             <span className="inline-flex items-center gap-1 rounded-full border border-[#f0c040]/30 bg-[#f0c040]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#f7d56a]">
               <Sparkles className="h-3 w-3" />
-              {isAiMode ? 'AI Gemini trực tiếp' : 'Đọc miễn phí · Nhập vai tương tác'}
+              {isAiMode
+                ? 'AI Gemini trực tiếp'
+                : `${allEndingsCount} kết cục (Vui · Ẩn · Buồn) · Chọn sai bị trừ điểm`}
             </span>
             <h1 className="font-display mt-1 truncate text-xl font-bold text-white">
               {story.title}
@@ -493,11 +642,28 @@ export function ReaderView({
         <div className="mt-8 space-y-8">
           {session.transcript.map((entry) => (
             <section key={entry.id} className="animate-turn">
-              {/* Player chosen action card */}
+              {/* Player chosen action card with red highlight when penalized */}
               {entry.playerChoiceText && (
-                <div className="mb-6 rounded-xl border border-[#f0c040]/25 bg-[#191624] px-4 py-3">
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-[#f0c040]">
-                    <span>{entry.isCustomInput ? 'Hành động bạn tự viết' : 'Lựa chọn của bạn'}</span>
+                <div
+                  className={`mb-6 rounded-xl border px-4 py-3 ${
+                    entry.hadPenalty
+                      ? 'border-[#e84050]/45 bg-[#22131a]'
+                      : 'border-[#f0c040]/25 bg-[#191624]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
+                    <span
+                      className={`inline-flex items-center gap-1 ${
+                        entry.hadPenalty ? 'text-[#ff7a88]' : 'text-[#f0c040]'
+                      }`}
+                    >
+                      {entry.hadPenalty && <AlertTriangle className="h-3 w-3" />}
+                      {entry.hadPenalty
+                        ? 'Quyết định trả giá · Bị trừ chỉ số'
+                        : entry.isCustomInput
+                          ? 'Hành động bạn tự viết'
+                          : 'Lựa chọn của bạn'}
+                    </span>
                     {entry.statDeltas && (
                       <div className="flex flex-wrap gap-1.5">
                         {Object.entries(entry.statDeltas).map(([key, delta]) => {
@@ -507,10 +673,10 @@ export function ReaderView({
                           return (
                             <span
                               key={key}
-                              className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                                 delta > 0
                                   ? 'bg-[#40d888]/15 text-[#6ee7a8]'
-                                  : 'bg-red-500/15 text-red-300'
+                                  : 'bg-[#e84050]/25 text-[#ff8a96] ring-1 ring-[#e84050]/40'
                               }`}
                             >
                               {delta > 0 ? `+${delta}` : delta} {def.label}
@@ -523,6 +689,11 @@ export function ReaderView({
                   <p className="mt-1.5 text-sm leading-relaxed text-[#f5f1e8]">
                     “{entry.playerChoiceText}”
                   </p>
+                  {entry.triggeredByCollapse && entry.collapsedStatLabel && (
+                    <p className="mt-2 rounded-lg bg-[#e84050]/15 px-2.5 py-1.5 text-xs font-medium text-[#ff9aa4]">
+                      Chỉ số <strong>{entry.collapsedStatLabel}</strong> đã chạm đáy nguy hiểm — câu chuyện lập tức rẽ sang Kết cục Buồn!
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -530,9 +701,19 @@ export function ReaderView({
               <div className="mb-5 flex items-center gap-3">
                 <div className="h-px flex-1 bg-white/[0.08]" />
                 <div className="text-center">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#f0c040]">
-                    <Sparkles className="h-3 w-3" />
-                    CHƯƠNG {entry.chapter} · {entry.chapterTitle}
+                  <div
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ${
+                      entry.triggeredByCollapse ? 'text-[#ff7a88]' : 'text-[#f0c040]'
+                    }`}
+                  >
+                    {entry.triggeredByCollapse ? (
+                      <HeartCrack className="h-3.5 w-3.5" />
+                    ) : (
+                      <Sparkles className="h-3 w-3" />
+                    )}
+                    {entry.triggeredByCollapse
+                      ? `BIẾN CỐ CHƯƠNG ${entry.chapter} · ${entry.chapterTitle}`
+                      : `CHƯƠNG ${entry.chapter} · ${entry.chapterTitle}`}
                   </div>
                   {entry.location && (
                     <div className="mt-0.5 text-[11px] text-[#8b859e]">{entry.location}</div>
@@ -596,22 +777,36 @@ export function ReaderView({
         )}
 
         {/* Ending Card OR Choice Panel */}
-        {lastTurn?.ending && !isAiMode ? (
-          <div className="animate-turn mt-10 overflow-hidden rounded-2xl border border-[#f0c040]/35 bg-gradient-to-b from-[#1a1626] to-[#12101a] p-6 shadow-[0_20px_50px_rgba(240,192,64,0.12)]">
+        {lastTurn?.ending && endingVisual && !isAiMode ? (
+          <div
+            className={`animate-turn mt-10 overflow-hidden rounded-2xl border bg-gradient-to-b p-6 ${endingVisual.border} ${endingVisual.bg} ${endingVisual.shadow}`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f0c040]/15 px-3 py-1 text-xs font-bold text-[#f0c040]">
-                <Trophy className="h-3.5 w-3.5" />
-                {lastTurn.ending.code}
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${endingVisual.badgeBg}`}
+              >
+                {endingVisual.isSad ? (
+                  <HeartCrack className="h-3.5 w-3.5" />
+                ) : (
+                  <Trophy className="h-3.5 w-3.5" />
+                )}
+                {lastTurn.ending.code} · {endingVisual.moodLabel}
               </span>
               <span className="text-xs text-[#9a94ad]">
-                Đã mở {unlockedEndingIds.length}/{story.totalEndings} kết cục
+                Đã mở {unlockedEndingIds.length}/{allEndingsCount} kết cục
               </span>
             </div>
 
             <h2 className="font-display mt-3 text-2xl font-extrabold text-white">
               {lastTurn.ending.title}
             </h2>
-            <p className="mt-1 text-sm font-medium text-[#e6d5a3]">{lastTurn.ending.subtitle}</p>
+            <p
+              className={`mt-1 text-sm font-medium ${
+                endingVisual.isSad ? 'text-[#ffa6b0]' : 'text-[#e6d5a3]'
+              }`}
+            >
+              {lastTurn.ending.subtitle}
+            </p>
             <p className="mt-3 text-sm leading-relaxed text-[#b6b0c7]">
               {lastTurn.ending.summary}
             </p>
@@ -623,7 +818,7 @@ export function ReaderView({
                 className="flex items-center gap-1.5 rounded-xl bg-[#f0c040] px-4 py-2.5 text-xs font-bold text-[#141006] hover:bg-[#f7d164]"
               >
                 <Undo2 className="h-4 w-4" />
-                Quay lại chọn nhánh khác
+                {endingVisual.isSad ? 'Quay lại sửa quyết định' : 'Quay lại chọn nhánh khác'}
               </button>
               <button
                 type="button"
@@ -650,7 +845,7 @@ export function ReaderView({
                   onClick={() => onSwitchStory(otherStory)}
                   className="text-xs font-semibold text-[#f0c040] hover:underline"
                 >
-                  Thử nhập vai truyện còn lại: {otherStory.title} ({otherStory.genre}) →
+                  Thử nhập vai truyện khác: {otherStory.title} ({otherStory.genre}) →
                 </button>
               </div>
             )}
@@ -658,12 +853,11 @@ export function ReaderView({
         ) : (
           !isGenerating && (
             <div className="mt-10">
-              {/* Header row matching screenshot: HƯỚNG ĐI TIẾP THEO | Chọn hoặc tự viết */}
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#9a94ad]">
                   HƯỚNG ĐI TIẾP THEO
                 </span>
-                <span className="text-xs text-[#7c7591]">Chọn hoặc tự viết</span>
+                <span className="text-xs text-[#7c7591]">Chọn cẩn thận · Sai sẽ bị trừ chỉ số</span>
               </div>
 
               <div className="space-y-2.5">
@@ -720,7 +914,7 @@ export function ReaderView({
                       )
                     })}
 
-                {/* 4th button: Custom free-text composer matching truyennhapvai.com */}
+                {/* Custom free-text composer */}
                 {!composerOpen ? (
                   <button
                     type="button"

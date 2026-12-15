@@ -16,7 +16,7 @@ export const loLemHocDuong: StoryDefinition = {
     'Cô sinh viên đại học 20 tuổi ngủ quên khi đọc truyện teen rồi xuyên vào đúng nữ chính Lọ Lem con gái cô bếp trưởng trường quý tộc Vân Sơn — hai tuần trước màn bị vu oan ăn cắp đồng hồ nửa tỷ.',
   readCountDisplay: '1.765',
   estimatedMinutes: 36,
-  totalEndings: 4,
+  totalEndings: 6,
   hook: 'Bạn tỉnh dậy trong cuốn truyện teen mình đọc dở đêm qua — thành Lọ Lem Trịnh Bảo Ngân, con gái cô bếp trưởng nhà ăn trường quý tộc Vân Sơn. Tuần sau bạn sẽ bị vu ăn cắp đồng hồ nửa tỷ của cậu ấm Kiều Nam Phong và bị đuổi học. Sáng nay hắn bắt bạn làm trợ lý riêng, y như trong sách. Rồi hắn cúi xuống thì thầm một câu sách không hề có: “Tuần sau, đừng mở cặp khi không có tôi đứng cạnh.”',
   synopsis:
     'Ngủ quên khi đọc dở cuốn tiểu thuyết teen “Lọ Lem Học Đường”, bạn — một sinh viên đại học 20 tuổi — bỗng tỉnh dậy trong thân xác nữ chính 17 tuổi Trịnh Bảo Ngân, học trường quý tộc Vân Sơn theo suất con nhân viên vì mẹ cô là bếp trưởng nhà ăn. Bạn thuộc lòng kịch bản: thứ Sáu tuần trước Ngân lỡ tay làm rơi điện thoại của cậu ấm Kiều Nam Phong vào nồi canh chua; sáng nay hắn bắt cô làm trợ lý riêng trừ nợ; và đúng thứ Hai tuần sau chiếc đồng hồ nửa tỷ của hắn sẽ “biến mất” khỏi tủ đồ rồi nằm gọn trong cặp cô, khiến cô bị đuổi học và mẹ mất việc. Nhưng ngay sáng đầu tiên, Kiều Nam Phong lại cúi xuống nói một câu hoàn toàn không có trong nguyên tác — mở ra một ván cờ phá đảo kịch bản kéo dài suốt hai tuần đầy tiếng cười, âm mưu trường học và những rung động ngọt ngào.',
@@ -183,6 +183,13 @@ export const loLemHocDuong: StoryDefinition = {
           nextNodeId: 'ch3_phone_memory',
           effects: { affection: 5, reputation: 4 },
         },
+        {
+          id: 'll2a_naive_milk',
+          text: 'Tin lời ngọt ngào của Lâm Khả Vy, nhận hộp sữa dâu và ngượng ngùng gật đầu để cô ta “góp tiền đền hộ” trước mặt cả lớp cho yên chuyện',
+          nextNodeId: 'ch3_rooftop_clash',
+          isPenaltyTrap: true,
+          effects: { reputation: -18, wit: -6 },
+        },
       ],
       customReactions: [
         {
@@ -225,6 +232,13 @@ export const loLemHocDuong: StoryDefinition = {
           text: 'Hẹn hắn ngay tại căng tin giờ trưa để tiện phụ mẹ chia cơm, đồng thời đối chiếu lại hiện trường vụ rơi điện thoại thứ Sáu tuần trước',
           nextNodeId: 'ch3_phone_memory',
           effects: { reputation: 6, wit: 1 },
+        },
+        {
+          id: 'll2b_provoke_crowd',
+          text: 'Hưng phấn vì thắng thế, tiện miệng châm chọc ngược lại cả đám con nhà tài phiệt lớp 11A1 khiến nhiều học sinh xung quanh bắt đầu khó chịu và quay lưng',
+          nextNodeId: 'ch3_rooftop_clash',
+          isPenaltyTrap: true,
+          effects: { reputation: -18 },
         },
       ],
       customReactions: [
@@ -276,6 +290,13 @@ export const loLemHocDuong: StoryDefinition = {
           nextNodeId: 'ch3_rooftop_clash',
           effects: { affection: 6, wit: 1 },
         },
+        {
+          id: 'll2c_confront_blind',
+          text: 'Nóng máu vì nghe nhắc tới chuyện hất cẳng mẹ, lập tức bước thẳng ra khỏi cột đá chất vấn Lâm Khả Vy và Châu Anh ngay giữa hành lang khi chưa có bằng chứng',
+          nextNodeId: 'ch3_phone_memory',
+          isPenaltyTrap: true,
+          effects: { wit: -18 },
+        },
       ],
       customReactions: [
         {
@@ -321,6 +342,13 @@ export const loLemHocDuong: StoryDefinition = {
           text: 'Ghi nhớ lời cảnh báo của Nam Phong, lập tức xuống bếp dặn mẹ giữ mẫu thức ăn lưu nghiệm có niêm phong cẩn thận ngay từ sáng mai',
           nextNodeId: 'ch4_canteen_kitchen',
           effects: { wit: 2, reputation: 5 },
+        },
+        {
+          id: 'll3a_ignore_warning',
+          text: 'Cho rằng Nam Phong chỉ cố ra vẻ bí ẩn để dọa mình, bạn gạt phắt lời cảnh báo về quầy súp ngày mai rồi quay về lớp không báo trước cho mẹ',
+          nextNodeId: 'ch4_canteen_pepper',
+          isPenaltyTrap: true,
+          effects: { wit: -20 },
         },
       ],
       customReactions: [
@@ -371,6 +399,13 @@ export const loLemHocDuong: StoryDefinition = {
           text: 'Cảm ơn Nam Phong rồi quay vào bếp bàn ngay với mẹ: lập quy trình lưu mẫu thức ăn có tem niêm phong và kiểm tra lại góc quay camera căng tin',
           nextNodeId: 'ch4_canteen_kitchen',
           effects: { reputation: 6, wit: 2 },
+        },
+        {
+          id: 'll3b_yell_chauanh',
+          text: 'Vừa nghe tên Châu Anh liền mất bình tĩnh, đứng phắt dậy đi thẳng sang bàn nhóm Lâm Khả Vy giữa căng tin chất vấn lớn tiếng vụ đẩy lưng hôm thứ Sáu',
+          nextNodeId: 'ch4_canteen_pepper',
+          isPenaltyTrap: true,
+          effects: { reputation: -18, affection: -8 },
         },
       ],
       customReactions: [
@@ -585,6 +620,13 @@ export const loLemHocDuong: StoryDefinition = {
           nextNodeId: 'ch7_private_tutor',
           effects: { affection: 6, wit: 1 },
         },
+        {
+          id: 'll6a_skip_prep',
+          text: 'Chủ quan vì nghĩ đã thuộc lòng kịch bản nguyên tác, bạn quyết định bỏ bê ôn thi giữa kỳ để chỉ tập trung theo dõi Lâm Khả Vy',
+          nextNodeId: 'ch7_midterm_slay',
+          isPenaltyTrap: true,
+          effects: { wit: -20 },
+        },
       ],
       defaultCustomTargetNodeId: 'ch7_midterm_slay',
     },
@@ -618,6 +660,13 @@ export const loLemHocDuong: StoryDefinition = {
           text: 'Giao hẹn với Nam Phong: “Kỳ thi giữa kỳ này tôi sẽ tự bứt phá Top 3 toàn khối cho hội tiểu thư câm nín luôn — cậu nhớ đứng đầu bảng chờ tôi đấy!”',
           nextNodeId: 'ch7_midterm_slay',
           effects: { reputation: 6, wit: 2 },
+        },
+        {
+          id: 'll6b_careless_brag',
+          text: 'Tự tin thái quá vì có cậu ấm trọng sinh chống lưng, bạn lơ là ôn thi và công khai khiêu khích hội tiểu thư ngay hành lang lớp 11',
+          nextNodeId: 'ch7_midterm_slay',
+          isPenaltyTrap: true,
+          effects: { reputation: -18, wit: -6 },
         },
       ],
       defaultCustomTargetNodeId: 'ch7_private_tutor',
@@ -745,6 +794,13 @@ export const loLemHocDuong: StoryDefinition = {
           nextNodeId: 'ch9_canteen_conspiracy',
           effects: { affection: 5, reputation: 5 },
         },
+        {
+          id: 'll8a_scene_party',
+          text: 'Tức giận vì chiếc váy bị đổ nước nho, bạn lập tức lớn tiếng vạch mặt Lâm Khả Vy giữa đại sảnh tiệc khi chưa có bất kỳ bằng chứng rõ ràng nào',
+          nextNodeId: 'ch9_canteen_conspiracy',
+          isPenaltyTrap: true,
+          effects: { reputation: -20 },
+        },
       ],
       customReactions: [
         {
@@ -787,6 +843,13 @@ export const loLemHocDuong: StoryDefinition = {
           text: 'Bật sẵn chế độ ghi âm trên điện thoại bỏ vào túi váy rồi cùng Nam Phong tiến nhanh ra góc khuất vườn hoa hồng',
           nextNodeId: 'ch9_canteen_conspiracy',
           effects: { wit: 7, reputation: 3 },
+        },
+        {
+          id: 'll8b_confront_truong',
+          text: 'Nóng vội bước thẳng tới bàn VIP chất vấn ông Trương Tấn trước mặt bố Lâm Khả Vy, khiến cả hai lập tức đề phòng và xóa sạch dấu vết',
+          nextNodeId: 'ch9_canteen_conspiracy',
+          isPenaltyTrap: true,
+          effects: { wit: -20 },
         },
       ],
       defaultCustomTargetNodeId: 'ch9_canteen_conspiracy',
@@ -996,6 +1059,13 @@ export const loLemHocDuong: StoryDefinition = {
           nextNodeId: 'ch12_crisis_office',
           effects: { wit: 6, reputation: 4 },
         },
+        {
+          id: 'll11a_rush_upstairs',
+          text: 'Quá sốt ruột khi điện thoại rung báo có người trước dãy tủ, bạn bỏ ngang tiết Thể dục chạy thẳng lên tầng 2 một mình làm đánh động Lâm Khả Vy',
+          nextNodeId: 'ch12_crisis_surround',
+          isPenaltyTrap: true,
+          effects: { wit: -20 },
+        },
       ],
       customReactions: [
         {
@@ -1038,6 +1108,13 @@ export const loLemHocDuong: StoryDefinition = {
           text: 'Cố tình đợi ông Trương Tấn nhảy vào đẩy vụ việc xuống tận trước mặt Ban giám hiệu để một đòn hạ đo ván cả hai kẻ chủ mưu!',
           nextNodeId: 'ch12_crisis_office',
           effects: { wit: 6, reputation: 4 },
+        },
+        {
+          id: 'll11b_post_early',
+          text: 'Vội vàng gửi đoạn video chưa kèm đầy đủ hồ sơ lên nhóm chat khối 11 ngay lập tức, vô tình cho ông Trương Tấn cái cớ tố bạn quay lén và vu khống',
+          nextNodeId: 'ch12_crisis_office',
+          isPenaltyTrap: true,
+          effects: { wit: -20, reputation: -8 },
         },
       ],
       customReactions: [
@@ -1085,6 +1162,13 @@ export const loLemHocDuong: StoryDefinition = {
           nextNodeId: 'ch13_climax_uv',
           effects: { wit: 6, affection: 4 },
         },
+        {
+          id: 'll12a_open_bag_corridor',
+          text: 'Hoảng loạn trước ánh mắt xì xào của cả khối và giọt nước mắt của mẹ, bạn vội tự mở phắt chiếc cặp ngay giữa hành lang khi chưa kịp bật máy chiếu hay đèn UV',
+          nextNodeId: 'ch13_climax_uv',
+          isPenaltyTrap: true,
+          effects: { wit: -22, reputation: -8 },
+        },
       ],
       customReactions: [
         {
@@ -1127,6 +1211,13 @@ export const loLemHocDuong: StoryDefinition = {
           text: 'Nhìn thẳng thầy Hiệu trưởng dõng dạc: “Thưa thầy, hôm nay thầy sẽ không chỉ tìm ra kẻ trộm mà còn phát hiện một đường dây ăn hoa hồng thầu bếp ăn ngay trong trường!”',
           nextNodeId: 'ch13_climax_uv',
           effects: { reputation: 6, wit: 2 },
+        },
+        {
+          id: 'll12b_lose_temper',
+          text: 'Không kìm được cơn giận khi thấy tờ biên bản đình chỉ mẹ mình, bạn đập bàn cãi tay đôi với ông Trương Tấn trước mặt Ban giám hiệu mà quên mất trình bày bằng chứng',
+          nextNodeId: 'ch13_climax_uv',
+          isPenaltyTrap: true,
+          effects: { reputation: -20, affection: -6 },
         },
       ],
       customReactions: [
@@ -1380,4 +1471,56 @@ export const loLemHocDuong: StoryDefinition = {
       },
     },
   },
+  statCollapseEndings: [
+    {
+      statKey: 'reputation',
+      threshold: 15,
+      chapterTitle: 'Kết cục Buồn · Bị đuổi khỏi Vân Sơn',
+      location: 'Cổng sắt Học viện Quốc tế Vân Sơn · Chiều mưa tầm tã',
+      paragraphs: [
+        'Từng tin đồn ác ý, những lần nóng nảy mất kiểm soát trước đám đông và các màn gài bẫy được hội tiểu thư thổi phồng cuối cùng đã nhấn chìm hoàn toàn uy tín của Trịnh Bảo Ngân tại Học viện Quốc tế Vân Sơn. Trên diễn đàn nội bộ trường, chẳng còn ai tin lời giải thích của cô con gái bếp trưởng; thậm chí những học sinh từng yêu quý suất cơm sạch của cô Ngọc Lan cũng bắt đầu ngại ngùng tránh ánh mắt bạn mỗi khi đi ngang hành lang.',
+        'Sáng thứ Hai định mệnh, ông Trương Tấn thậm chí chẳng cần đợi tới buổi họp công khai ở Hội trường nhỏ. Lấy lý do “nhiều lần gây mất trật tự kỷ luật học đường và ảnh hưởng danh tiếng nhà trường”, Phòng Quản trị lập tức đưa thẳng hồ sơ đề nghị hủy suất học phí con em nhân viên của bạn lên Ban giám hiệu, đồng thời đơn phương tạm đình chỉ hợp đồng khu bếp ăn của cô Trịnh Ngọc Lan để chuyển sang nhà thầu mới.',
+        'Chiều hôm đó, cơn mưa rào tháng Mười đổ xuống trắng xóa khoảng sân Học viện Vân Sơn. Bạn ôm thùng giấy đựng sách vở và chiếc tạp dề xanh sẫm đã gấp gọn của mẹ, lặng lẽ bước qua cánh cổng sắt sơn đen uy nghiêm. Kiều Nam Phong chạy vội ra giữa màn mưa gọi với theo, trên tay vẫn cầm xấp hồ sơ chứng cứ chưa kịp hoàn tất, nhưng bạn chỉ khẽ lắc đầu mỉm cười chua xót rồi kéo mẹ lên chuyến xe buýt cuối giờ chiều.',
+        'Ngồi tựa trán vào ô cửa kính nhòa nước mưa nhìn tấm biển vàng “Học viện Quốc tế Vân Sơn” xa dần sau màn sương trắng, trái tim bạn đau nhói khi nhớ lại những dòng chữ lạnh lẽo trong cuốn truyện teen đêm nào. Biết trước kịch bản mà đánh mất lòng tin của mọi người xung quanh, cuối cùng cô Lọ Lem vẫn không thể giữ nổi ngôi trường và gian bếp ấm áp của mẹ.',
+      ],
+      briefParagraphs: [
+        'Uy tín tại Học viện Vân Sơn sụp đổ hoàn toàn sau hàng loạt hiểu lầm và phản ứng nóng nảy. Ông Trương Tấn nhân cơ hội ép Ban giám hiệu hủy suất học của bạn và đình chỉ hợp đồng khu bếp ăn của cô Ngọc Lan.',
+        'Trong cơn mưa rào chiều thứ Hai, bạn cùng mẹ lặng lẽ rời khỏi cánh cổng sắt Vân Sơn — để lại ánh mắt hối hận bất lực của Kiều Nam Phong phía sau màn mưa trắng xóa.',
+      ],
+      ending: {
+        id: 'llhd_sad_expelled',
+        code: 'SAD ENDING · 5/6',
+        title: 'Bị Đuổi Khỏi Vân Sơn',
+        subtitle: 'Mất sạch uy tín trước dư luận học đường khiến hai mẹ con bạn buộc phải rời khỏi ngôi trường quý tộc.',
+        tier: 'sad',
+        summary:
+          'Những pha hành xử bốc đồng đã tạo cớ cho phe Lâm Khả Vy và ông Trương Tấn dồn hai mẹ con vào đường cùng. Hãy giữ hình ảnh vững vàng và uy tín ở lượt chơi sau.',
+      },
+    },
+    {
+      statKey: 'wit',
+      threshold: 15,
+      chapterTitle: 'Kết cục U Ám · Mắc bẫy nguyên tác',
+      location: 'Hành lang tầng 2 lớp 11A1 · Sáng thứ Hai định mệnh',
+      paragraphs: [
+        'Quá nhiều nước đi chủ quan, sơ hở và những lần hành động nóng vội không kèm chứng cứ đã khiến mọi lợi thế của người xuyên sách tan biến như bọt nước. Lâm Khả Vy và ông Trương Tấn sớm đánh hơi thấy sự đề phòng của bạn nên lập tức thay đổi toàn bộ kịch bản — họ không dùng chiếc đồng hồ giả, cũng chẳng chạm vào chiếc tủ bị gắn camera mà ra tay đánh tráo ngay trong phòng thay đồ thể chất không có góc quay.',
+        'Khi tiếng hô thất thanh vang lên cuối tiết Thể dục, bạn chết lặng nhìn thầy giám thị rút ra từ đáy chiếc cặp vải quen thuộc đúng chiếc đồng hồ Thụy Sĩ nửa tỷ thật sự đang tích tắc chạy! Mọi câu phản biện của bạn bỗng trở nên yếu ớt đến tuyệt vọng khi chẳng có đoạn video nào làm chứng, chẳng có ánh đèn UV nào soi sáng sự thật, còn nụ cười thiên thần pha chút đắc thắng lạnh buốt của Lâm Khả Vy thì rạng rỡ hơn bao giờ hết trước hàng trăm ống kính điện thoại.',
+        'Kiều Nam Phong đứng chắn trước mặt bạn, giọng khàn đi cố khẳng định mình tự đưa đồng hồ cho bạn giữ — nhưng chính biên bản kỷ luật đã ký sẵn dấu đỏ của ông Trương Tấn và lời khai đồng loạt từ nhóm Châu Anh đã khóa chặt mọi lối thoát. Bánh xe nghiệt ngã của cuốn tiểu thuyết “Lọ Lem Học Đường” xoay một vòng lạnh lùng, nghiền nát mọi nỗ lực nửa vời rồi ép câu chuyện trượt đúng về vết xe đổ đẫm nước mắt của chương 48 nguyên tác.',
+        'Đứng giữa hành lang ồn ã tiếng xì xào khinh miệt, nhìn đôi vai gầy của mẹ run rẩy từ phía cuối cầu thang bước lên, bạn bàng hoàng nhận ra một sự thật lạnh sống lưng: cốt truyện gốc luôn có cách tự vá lại những khe hở. Chỉ cần trí tuệ lơ là thêm một bước, chính bạn sẽ trở thành con rối bất lực trong ván cờ mà mình cứ ngỡ đã thuộc lòng đáp án.',
+      ],
+      briefParagraphs: [
+        'Liên tiếp chủ quan và lộ sơ hở khiến Lâm Khả Vy cùng ông Trương Tấn kịp đổi kế hoạch, gài chính chiếc đồng hồ Thụy Sĩ thật vào cặp bạn ở góc khuất không camera. Không bằng chứng, không đèn UV, bạn hoàn toàn cứng họng trước cả khối 11.',
+        'Bánh xe định mệnh của cuốn tiểu thuyết gốc lạnh lùng khép lại: dù Kiều Nam Phong cố gắng che chở, bạn và mẹ vẫn bị kéo thẳng về bi kịch nguyên tác đầy cay đắng.',
+      ],
+      ending: {
+        id: 'llhd_sad_framed',
+        code: 'DARK ENDING · 6/6',
+        title: 'Mắc Bẫy Nguyên Tác',
+        subtitle: 'Cạn kiệt sự lanh trí khiến kịch bản gốc lạnh lùng tự sửa lỗi và kéo bạn trở lại bi kịch vu oan.',
+        tier: 'dark',
+        summary:
+          'Sự chủ quan đã khiến mọi kế hoạch phản đòn sụp đổ đúng phút chót. Hãy vận dụng trọn vẹn bản lĩnh và trí tuệ sinh viên ở lần chơi lại để phá nát kịch bản cũ.',
+      },
+    },
+  ],
 }
