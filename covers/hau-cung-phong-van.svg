@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" fill="none">
+  <defs>
+    <linearGradient id="palaceSky" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#170b14"/>
+      <stop offset="42%" stop-color="#351520"/>
+      <stop offset="78%" stop-color="#1c0d16"/>
+      <stop offset="100%" stop-color="#0b080e"/>
+    </linearGradient>
+    <radialGradient id="moonHalo" cx="52%" cy="24%" r="36%">
+      <stop offset="0%" stop-color="#fff0d4" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#f0b668" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#e06840" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#170b14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe29a" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e86a3a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e06840" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="robeSilk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5e1722"/>
+      <stop offset="50%" stop-color="#2c0d16"/>
+      <stop offset="100%" stop-color="#11080d"/>
+    </linearGradient>
+    <linearGradient id="goldFiligree" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="50%" stop-color="#f0c040"/>
+      <stop offset="100%" stop-color="#a86d24"/>
+    </linearGradient>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="mistBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+
+  <!-- Imperial night backdrop -->
+  <rect width="600" height="800" fill="url(#palaceSky)"/>
+  <rect width="600" height="800" fill="url(#moonHalo)"/>
+
+  <!-- Luminous full moon -->
+  <circle cx="310" cy="192" r="88" fill="#fff2d8" opacity="0.94" filter="url(#glowSoft)"/>
+  <circle cx="310" cy="192" r="84" fill="#fbe4bd"/>
+
+  <!-- Subtle drifting clouds across moon -->
+  <g fill="#2b121c" opacity="0.55" filter="url(#mistBlur)">
+    <ellipse cx="220" cy="240" rx="140" ry="26"/>
+    <ellipse cx="420" cy="165" rx="130" ry="22"/>
+    <ellipse cx="300" cy="390" rx="260" ry="44"/>
+  </g>
+
+  <!-- Silhouetted Forbidden Palace double-tiered curved eaves -->
+  <g fill="#120911">
+    <!-- Upper pavilion roof -->
+    <path d="M135 322 Q220 315 300 262 Q380 315 465 322 L435 338 L165 338 Z"/>
+    <rect x="195" y="338" width="210" height="58"/>
+    <!-- Glowing lattice hall windows -->
+    <rect x="235" y="346" width="130" height="44" fill="#f0a850" opacity="0.24"/>
+    <!-- Lower grand hall roof -->
+    <path d="M40 420 Q165 412 300 370 Q435 412 560 420 L525 442 L75 442 Z"/>
+    <rect x="95" y="442" width="410" height="175"/>
+    <!-- Warm amber palace hall doorway light -->
+    <rect x="248" y="468" width="104" height="148" fill="#e89448" opacity="0.22"/>
+    <!-- Distant brooding Emperor silhouette in doorway -->
+    <path d="M292 508 C296 498 308 498 312 508 C314 516 312 522 309 526 C318 532 325 546 328 575 L330 616 L274 616 L277 575 C280 546 286 532 295 526 C292 522 290 516 292 508 Z" fill="#180a12"/>
+  </g>
+
+  <!-- Hanging imperial vermilion lanterns -->
+  <g>
+    <!-- Left lantern -->
+    <line x1="115" y1="0" x2="115" y2="145" stroke="#c89442" stroke-width="2"/>
+    <circle cx="115" cy="182" r="76" fill="url(#lanternGlow)"/>
+    <ellipse cx="115" cy="182" rx="28" ry="38" fill="#d94e34" stroke="#f0c040" stroke-width="2"/>
+    <ellipse cx="115" cy="182" rx="14" ry="36" fill="#ffbe66" opacity="0.65"/>
+    <rect x="98" y="140" width="34" height="8" rx="2" fill="url(#goldFiligree)"/>
+    <rect x="98" y="216" width="34" height="8" rx="2" fill="url(#goldFiligree)"/>
+    <line x1="115" y1="224" x2="115" y2="270" stroke="#e06840" stroke-width="3"/>
+
+    <!-- Right lantern -->
+    <line x1="488" y1="0" x2="488" y2="110" stroke="#c89442" stroke-width="2"/>
+    <circle cx="488" cy="144" r="68" fill="url(#lanternGlow)"/>
+    <ellipse cx="488" cy="144" rx="24" ry="34" fill="#d94e34" stroke="#f0c040" stroke-width="2"/>
+    <ellipse cx="488" cy="144" rx="12" ry="32" fill="#ffbe66" opacity="0.65"/>
+    <rect x="473" y="106" width="30" height="7" rx="2" fill="url(#goldFiligree)"/>
+    <rect x="473" y="174" width="30" height="7" rx="2" fill="url(#goldFiligree)"/>
+    <line x1="488" y1="181" x2="488" y2="220" stroke="#e06840" stroke-width="2.5"/>
+  </g>
+
+  <!-- Marble balustrade -->
+  <g fill="#21131d" stroke="#5c363e" stroke-width="1.5">
+    <rect x="0" y="614" width="600" height="18"/>
+    <rect x="0" y="698" width="600" height="102" fill="#110910" stroke="none"/>
+    <rect x="40" y="632" width="20" height="66"/>
+    <rect x="140" y="632" width="20" height="66"/>
+    <rect x="440" y="632" width="20" height="66"/>
+    <rect x="540" y="632" width="20" height="66"/>
+  </g>
+
+  <!-- Stylized golden phoenix aura behind protagonist -->
+  <g stroke="url(#goldFiligree)" fill="none" opacity="0.6" filter="url(#glowSoft)">
+    <path d="M160 555 C120 465 148 370 232 330 C186 388 184 468 214 532" stroke-width="3"/>
+    <path d="M440 555 C480 465 452 370 368 330 C414 388 416 468 386 532" stroke-width="3"/>
+    <path d="M190 500 C168 440 185 385 245 360" stroke-width="1.5"/>
+    <path d="M410 500 C432 440 415 385 355 360" stroke-width="1.5"/>
+  </g>
+
+  <!-- Poised noblewoman silhouette (Thẩm Chiêu Nghi in embroidered silk robes & phoenix hairpin) -->
+  <g>
+    <!-- Hair bun & golden phoenix hairpin -->
+    <circle cx="300" cy="402" r="24" fill="#0d080d"/>
+    <path d="M276 392 C282 368 318 368 324 392" fill="#0d080d"/>
+    <!-- Golden phoenix crown hairpin -->
+    <path d="M256 382 L344 374" stroke="url(#goldFiligree)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M286 376 C294 358 308 358 316 376" stroke="url(#goldFiligree)" stroke-width="2.5" fill="none"/>
+    <circle cx="301" cy="368" r="4" fill="#f0c040" filter="url(#glowSoft)"/>
+    <line x1="342" y1="376" x2="346" y2="412" stroke="#f0c040" stroke-width="1.6" stroke-dasharray="3 3"/>
+
+    <!-- Head & graceful shoulders -->
+    <ellipse cx="300" cy="415" rx="23" ry="28" fill="#180d14" stroke="#e08058" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Flowing imperial silk robes -->
+    <path d="M282 448 C252 465 215 512 186 600 L158 800 L442 800 L414 600 C385 512 348 465 318 448 Z" fill="url(#robeSilk)" stroke="#e06840" stroke-opacity="0.5" stroke-width="2"/>
+    <!-- Crossed gold-embroidered collar -->
+    <path d="M278 450 L306 520 L322 450" stroke="url(#goldFiligree)" stroke-width="3" fill="none"/>
+    <path d="M286 456 L300 492 L314 456" stroke="#e06840" stroke-width="1.8" fill="none"/>
+    <!-- Flowing silk ribbon sash -->
+    <path d="M238 566 C265 552 335 552 362 566" stroke="url(#goldFiligree)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M282 568 C272 640 250 710 232 790" stroke="#e06840" stroke-width="5" opacity="0.78" fill="none"/>
+    <path d="M318 568 C332 645 352 715 368 790" stroke="#f0c040" stroke-width="4" opacity="0.72" fill="none"/>
+  </g>
+
+  <!-- Drifting peach blossom petals across foreground -->
+  <g fill="#f59b94" opacity="0.88">
+    <ellipse cx="145" cy="315" rx="7" ry="4" transform="rotate(-28 145 315)"/>
+    <ellipse cx="452" cy="275" rx="8" ry="4.5" transform="rotate(24 452 275)"/>
+    <ellipse cx="205" cy="480" rx="6" ry="3.5" transform="rotate(-42 205 480)"/>
+    <ellipse cx="418" cy="458" rx="7" ry="4" transform="rotate(35 418 458)"/>
+    <ellipse cx="122" cy="560" rx="9" ry="5" transform="rotate(-18 122 560)"/>
+    <ellipse cx="485" cy="595" rx="8" ry="4.5" transform="rotate(42 485 595)"/>
+    <ellipse cx="242" cy="665" rx="6" ry="3.5" transform="rotate(-22 242 665)"/>
+    <ellipse cx="386" cy="705" rx="9" ry="5" transform="rotate(18 386 705)"/>
+    <ellipse cx="88" cy="712" rx="7" ry="4" transform="rotate(-35 88 712)"/>
+  </g>
+
+  <!-- Warm coral bottom atmospheric bloom -->
+  <ellipse cx="300" cy="805" rx="340" ry="85" fill="#e06840" opacity="0.22" filter="url(#mistBlur)"/>
+  <rect width="600" height="800" fill="none" stroke="#e06840" stroke-opacity="0.24" stroke-width="2"/>
+</svg>
